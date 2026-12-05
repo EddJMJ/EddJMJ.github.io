@@ -3,118 +3,220 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EddJMJ — Apps</title>
-<meta name="description" content="Small Windows apps by EddJMJ: Raid Tracker, Desktop Clock, Scribble Notepad.">
+<title>Eddie JM J — apps</title>
+<meta name="description" content="Small apps by Eddie JM J (EddJMJ): a glass bottle granular synth for the browser, and Windows tools for notes, raids and the desktop.">
+<meta name="theme-color" content="#E4E6EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f4f1ea; --ink:#1d1b18; --muted:#6b655c; --line:#d9d2c4;
-    --card:#fffdf8; --accent:#c2410c; --accent-ink:#fff;
+    --concrete:#E4E6EA;
+    --sheet:#F3F4F6;
+    --ink:#14161B;
+    --ink-2:#4C5260;      /* secondary text, AA on concrete */
+    --rule:#C5C9D1;
+    --cobalt:#2747D8;
+    --display:"Syne",ui-sans-serif,system-ui,sans-serif;
+    --text:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#15140f; --ink:#ece7dc; --muted:#a39c8f; --line:#2e2b24; --card:#1d1b16; --accent:#fb923c; --accent-ink:#1d1b18; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--concrete);color:var(--ink);font:16px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+  /* ── Hero: name out of noise ── */
+  .hero{position:relative;padding:clamp(56px,11vw,128px) 0 clamp(36px,6vw,64px)}
+  #static{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+  .hero .wrap{position:relative}
+  h1{
+    font-family:var(--display);font-weight:800;letter-spacing:-.035em;
+    font-size:clamp(52px,12.5vw,148px);line-height:.86;
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-  .wrap{max-width:880px;margin:0 auto;padding:72px 24px 96px}
-  header h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
-  header p{color:var(--muted);margin:0;max-width:52ch}
-  .apps{list-style:none;padding:0;margin:56px 0 0;display:grid;gap:16px}
-  .app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;
-    display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:center}
-  .icon{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:28px;
-    background:color-mix(in srgb,var(--accent) 14%,transparent)}
-  .app h2{margin:0;font-size:1.2rem}
-  .app p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
-  .meta{font-size:.8rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
-  .btn{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
-    font-weight:600;text-decoration:none;white-space:nowrap}
-  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-  .btn[aria-disabled="true"]{background:var(--line);color:var(--muted);pointer-events:none}
-  .note{margin-top:40px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
-  .note code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-  footer{margin-top:24px;font-size:.85rem;color:var(--muted)}
-  footer a{color:inherit}
-  @media (max-width:560px){ .app{grid-template-columns:48px 1fr} .app .btn{grid-column:1/-1;text-align:center} .icon{width:48px;height:48px} }
+  .roles{margin-top:clamp(18px,3vw,28px);font-size:clamp(17px,2vw,20px);max-width:34ch}
+  .intro{margin-top:10px;color:var(--ink-2);max-width:52ch}
+  .gh{display:inline-block;margin-top:22px;font-weight:600;color:var(--cobalt);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+  .gh:hover{color:var(--ink)}
+
+  /* ── App rows ── */
+  main{padding-bottom:clamp(48px,8vw,96px)}
+  .shelf + .shelf{margin-top:clamp(40px,6vw,64px)}
+  .shelf h2{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.01em}
+  .shelf .how{color:var(--ink-2);margin-top:2px;max-width:60ch}
+  .apps{list-style:none;margin-top:16px;border-top:2px solid var(--ink)}
+  .app{
+    display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;
+    padding:20px 0;border-bottom:1px solid var(--rule);
+  }
+  .glyph{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--tint);color:#fff}
+  .glyph svg{width:34px;height:34px}
+  .app h3{font-size:19px;font-weight:600;line-height:1.25}
+  .app p{color:var(--ink-2);margin-top:2px;max-width:62ch}
+  .app .ko{display:block;color:var(--ink);font-size:15px}
+  .meta{margin-top:6px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .meta span + span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--rule);margin:0 10px;vertical-align:middle}
+  .act{
+    display:inline-flex;align-items:center;justify-content:center;min-width:118px;
+    padding:11px 20px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;
+    background:var(--ink);color:#fff;border:2px solid var(--ink);transition:background-color .15s,color .15s;
+  }
+  .act:hover{background:var(--cobalt);border-color:var(--cobalt)}
+  .act.ghost{background:transparent;color:var(--ink)}
+  .act.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .act[aria-disabled="true"]{background:transparent;color:var(--ink-2);border-color:var(--rule);pointer-events:none}
+  a:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+  @media (max-width:640px){
+    .app{grid-template-columns:52px minmax(0,1fr);gap:14px 16px;align-items:start}
+    .glyph{width:52px;height:52px;border-radius:13px}
+    .glyph svg{width:28px;height:28px}
+    .act{grid-column:2;justify-self:start}
+  }
+
+  .smartscreen{margin-top:clamp(40px,6vw,64px);padding:18px 20px;border-radius:14px;background:var(--sheet);max-width:68ch;font-size:15px;color:var(--ink-2)}
+  .smartscreen strong{color:var(--ink)}
+  footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:14px;color:var(--ink-2)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Apps</h1>
-    <p>직접 만든 작은 앱 모음. Windows 앱은 압축을 풀고 실행하면 됩니다(설치 필요 없음). 웹 앱은 브라우저에서 바로 열립니다.</p>
-  </header>
+<header class="hero">
+  <canvas id="static" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Eddie<br>JM J</h1>
+    <p class="roles">Media fine artist, game graphic designer, 3D and 2D designer.</p>
+    <p class="intro">Small tools I made for my own desk and my own noise. Free to use.</p>
+    <a class="gh" href="https://github.com/EddJMJ">github.com/EddJMJ</a>
+  </div>
+</header>
 
-  <ul class="apps" id="apps"></ul>
+<main class="wrap">
+  <section class="shelf" aria-labelledby="web-h">
+    <h2 id="web-h">In your browser</h2>
+    <p class="how">Opens right away. Allow the microphone when asked.</p>
+    <ul class="apps" id="web"></ul>
+  </section>
 
-  <p class="note">
-    처음 실행하면 Windows SmartScreen이 “Windows의 PC 보호” 창을 띄울 수 있습니다. 서명되지 않은 앱이라서 그렇습니다.
-    <strong>추가 정보 → 실행</strong>을 누르세요.<br>
-    Unsigned builds may trigger SmartScreen. Click <strong>More info → Run anyway</strong>.
+  <section class="shelf" aria-labelledby="win-h">
+    <h2 id="win-h">Windows</h2>
+    <p class="how">Download the zip, unzip it anywhere, then run the app inside. Nothing to install.</p>
+    <ul class="apps" id="win"></ul>
+  </section>
+
+  <p class="smartscreen">
+    처음 실행하면 Windows SmartScreen 창이 뜰 수 있습니다. 서명되지 않은 앱이라서 그렇습니다. <strong>추가 정보 → 실행</strong>을 누르세요.<br>
+    Windows may show a SmartScreen warning because these apps aren't signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>.
   </p>
+</main>
 
-  <footer>
-    <a href="https://github.com/EddJMJ">github.com/EddJMJ</a>
-  </footer>
-</div>
+<footer>
+  <div class="wrap">
+    <span>Eddie JM J · Edmonton</span>
+    <a href="https://github.com/EddJMJ/EddJMJ.github.io">Source for this page</a>
+  </div>
+</footer>
 
 <script>
-  // Add or update apps here. "url" points at a GitHub Release asset; leave it empty to show "Coming soon".
+  // ── App list: edit here. "url" empty = not available yet. ──
+  const ICONS = {
+    bottle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v5c0 1.5 4 3 4 7v6.5A1.5 1.5 0 0 1 16.5 22h-9A1.5 1.5 0 0 1 6 20.5V14c0-4 4-5.5 4-7z"/><circle cx="10" cy="15" r=".9" fill="currentColor"/><circle cx="14" cy="13" r="1.3" fill="currentColor"/><circle cx="13" cy="18" r=".7" fill="currentColor"/></svg>',
+    raid:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8.5l1.5 1.5L12 7.5M8 14.5l1.5 1.5 2.5-2.5M14.5 9h2M14.5 15h2"/></svg>',
+    notes:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M8 15c1.5-3 2.5 1 4-1.5s2.5 1 4-1"/><path d="M8 8h5"/></svg>',
+    clock:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8"/><circle cx="12" cy="11" r="4"/><path d="M12 9v2l1.5 1"/></svg>'
+  };
+
   const APPS = [
     {
-      icon: "🍾",
+      group: "web", icon: "bottle", tint: "#2F6E55",
       name: "Glass Bottle Granular Synth",
-      desc: "유리병 소리를 녹음해 그레인 구름으로 연주 · Record a glass bottle and play it as a cloud of tuned grains.",
-      version: "",
-      platform: "Web · runs in your browser",
-      size: "",
-      url: "glass-synth/",
-      label: "Open"
+      ko: "유리병 소리를 녹음해 그레인 구름으로 연주하는 신스",
+      desc: "Record a glass bottle, then play it back as a cloud of tiny, tuned grains.",
+      meta: ["Web app", "Mic optional"],
+      url: "glass-synth/", label: "Open synth"
     },
     {
-      icon: "⚔️",
-      name: "Raid Tracker",
-      desc: "로스트아크 주간 레이드 트래커 · Lost Ark weekly raid tracker",
-      version: "1.0.0",
-      size: "103 MB",
-      url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/raid-tracker-v1.0.0"
-    },
-    {
-      icon: "✏️",
+      group: "win", icon: "notes", tint: "#5B48B8",
       name: "Scribble Notes",
-      desc: "그림도 그릴 수 있는 메모장 · Notepad with drawing: window, sticky note or side-docked panel, lives in the tray.",
-      version: "1.0.0",
-      size: "151 MB",
-      url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/scribble-notes-v1.0.0"
+      ko: "그림도 그릴 수 있는 메모장",
+      desc: "Notes you can type and draw on. Use one as a window, a sticky note or a panel docked to the screen edge.",
+      meta: ["v1.0.0", "Windows x64", "151 MB"],
+      url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/scribble-notes-v1.0.0", label: "Download"
     },
     {
-      icon: "🕰️",
+      group: "win", icon: "clock", tint: "#17808E",
       name: "Desktop Clock",
-      desc: "배경화면 위 투명 시계 위젯 · Transparent clock widget on your wallpaper. Run DesktopClock.vbs.",
-      version: "1.0",
-      size: "9 KB",
-      url: "downloads/DesktopClock.zip"
+      ko: "배경화면 위 투명 시계 위젯",
+      desc: "A see-through clock that sits on your wallpaper. Drag to move, right-click for options. Run DesktopClock.vbs.",
+      meta: ["v1.0", "Windows 10/11", "9 KB"],
+      url: "downloads/DesktopClock.zip", label: "Download"
+    },
+    {
+      group: "win", icon: "raid", tint: "#A86A12",
+      name: "Raid Tracker",
+      ko: "로스트아크 주간 레이드 트래커",
+      desc: "Keep track of your Lost Ark weekly raids across characters.",
+      meta: ["v1.0.0", "Windows x64", "103 MB"],
+      url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/raid-tracker-v1.0.0", label: "Download"
     }
   ];
 
-  const list = document.getElementById("apps");
   for (const a of APPS) {
     const li = document.createElement("li");
     li.className = "app";
-    const meta = [a.version && "v" + a.version, a.platform || "Windows x64", a.size].filter(Boolean).join(" · ");
     li.innerHTML = `
-      <div class="icon" aria-hidden="true"></div>
-      <div><h2></h2><p></p><div class="meta"></div></div>
-      <a class="btn"></a>`;
-    li.querySelector(".icon").textContent = a.icon;
-    li.querySelector("h2").textContent = a.name;
-    li.querySelector("p").textContent = a.desc;
-    li.querySelector(".meta").textContent = meta;
-    const btn = li.querySelector(".btn");
-    if (a.url) { btn.href = a.url; btn.textContent = a.label || "Download"; }
-    else { btn.textContent = "Coming soon"; btn.setAttribute("aria-disabled", "true"); }
-    list.appendChild(li);
+      <div class="glyph" aria-hidden="true"></div>
+      <div><h3></h3><p><span class="ko"></span><span class="en"></span></p><div class="meta"></div></div>
+      <a class="act"></a>`;
+    const glyph = li.querySelector(".glyph");
+    glyph.style.setProperty("--tint", a.tint);
+    glyph.innerHTML = ICONS[a.icon];
+    li.querySelector("h3").textContent = a.name;
+    li.querySelector(".ko").textContent = a.ko;
+    li.querySelector(".en").textContent = a.desc;
+    const meta = li.querySelector(".meta");
+    for (const m of a.meta) { const s = document.createElement("span"); s.textContent = m; meta.appendChild(s); }
+    const btn = li.querySelector(".act");
+    if (a.url) {
+      btn.href = a.url; btn.textContent = a.label;
+      if (a.group === "win") btn.classList.add("ghost");
+      btn.setAttribute("aria-label", a.label + " " + a.name);
+    } else { btn.textContent = "Coming soon"; btn.setAttribute("aria-disabled", "true"); }
+    document.getElementById(a.group).appendChild(li);
   }
+
+  // ── Hero: static settles once, leaving a faint grain ──
+  (function () {
+    const cv = document.getElementById("static");
+    const ctx = cv.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const CELL = 3;
+    let w, h, img;
+    function size() {
+      w = Math.ceil(cv.offsetWidth / CELL); h = Math.ceil(cv.offsetHeight / CELL);
+      cv.width = w; cv.height = h; cv.style.imageRendering = "pixelated";
+      img = ctx.createImageData(w, h);
+    }
+    function paint(density, alpha) {
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const on = Math.random() < density;
+        const v = Math.random() < 0.5 ? 20 : 255;
+        d[i] = d[i + 1] = d[i + 2] = v;
+        d[i + 3] = on ? alpha : 0;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    size();
+    if (reduce) { paint(0.06, 22); }
+    else {
+      const t0 = performance.now(), DUR = 1300;
+      (function frame(t) {
+        const k = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
+        paint(0.9 - 0.84 * e, Math.round(210 - 188 * e));
+        if (k < 1) requestAnimationFrame(frame);
+      })(t0);
+    }
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); paint(0.06, 22); }, 150); });
+  })();
 </script>
 </body>
 </html>
