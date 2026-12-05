@@ -92,6 +92,13 @@
     .glyph svg{width:28px;height:28px}
     .act{grid-column:2;justify-self:start}
   }
+  /* screenshots under an app */
+  .shots{grid-column:2 / -1;display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+  .shots a{flex:none;display:block;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule),0 6px 14px -10px rgba(0,30,15,.5)}
+  .shots img{display:block;height:150px;width:auto}
+  .shots a:hover{box-shadow:0 0 0 2px var(--ink),0 6px 14px -10px rgba(0,30,15,.5)}
+  @media (max-width:640px){ .shots{grid-column:1 / -1} .shots img{height:120px} }
+
   .smartscreen{margin-top:20px;padding:14px 16px;border-radius:12px;background:#fff;font-size:15px;color:var(--ink-2);max-width:72ch}
   .smartscreen strong{color:var(--ink)}
 
@@ -238,6 +245,12 @@
       ko: "그림도 그릴 수 있는 메모장",
       desc: "Notes you can type and draw on. Use one as a window, a sticky note or a panel docked to the screen edge.",
       meta: ["v1.0.0", "Windows x64", "151 MB"],
+      shots: [
+        ["shots/notes-on-desktop.jpg", "A sticky note open on a night-city desktop wallpaper"],
+        ["shots/notes-window-tools.png", "Window mode with the drawing tools: pen, highlighter, eraser, colours and brush size"],
+        ["shots/notes-sticky.png", "Sticky note mode"],
+        ["shots/notes-pinned.png", "Sticky note pinned on top"]
+      ],
       url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/scribble-notes-v1.0.0", label: "Download"
     },
     {
@@ -246,6 +259,9 @@
       ko: "배경화면 위 투명 시계 위젯",
       desc: "A see-through clock that sits on your wallpaper. Drag to move, right-click for options. Run DesktopClock.vbs.",
       meta: ["v1.0", "Windows 10/11", "9 KB"],
+      shots: [
+        ["shots/clock-widget.png", "The clock showing 5:32:37 PM and Saturday, December 5, 2026 over a background image"]
+      ],
       url: "downloads/DesktopClock.zip", label: "Download"
     },
     {
@@ -279,6 +295,18 @@
       if (a.group === "win") btn.classList.add("ghost");
       btn.setAttribute("aria-label", a.label + " " + a.name);
     } else { btn.textContent = "Coming soon"; btn.setAttribute("aria-disabled", "true"); }
+    if (a.shots) {
+      const strip = document.createElement("div");
+      strip.className = "shots";
+      for (const [src, alt] of a.shots) {
+        const link = document.createElement("a");
+        link.href = src; link.target = "_blank"; link.rel = "noopener";
+        const img = document.createElement("img");
+        img.src = src; img.alt = alt; img.loading = "lazy";
+        link.appendChild(img); strip.appendChild(link);
+      }
+      li.appendChild(strip);
+    }
     document.getElementById(a.group).appendChild(li);
   }
 
