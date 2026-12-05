@@ -95,6 +95,26 @@
   .smartscreen{margin-top:20px;padding:14px 16px;border-radius:12px;background:#fff;font-size:15px;color:var(--ink-2);max-width:72ch}
   .smartscreen strong{color:var(--ink)}
 
+  /* ── Writing: grad paper (a dark room, like the installation) ── */
+  .paper{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:20px;overflow:hidden;
+    background:#0C1A14;color:#E9F1EC;box-shadow:0 18px 40px -28px rgba(0,30,15,.6);
+  }
+  .paper figure{background:#05090A;display:flex;align-items:center}
+  .paper img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1192/999}
+  .paper .body{padding:clamp(22px,3.4vw,40px);display:flex;flex-direction:column;gap:14px}
+  .paper .kind{font-size:15px;color:#A9C4B5}
+  .paper h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1;letter-spacing:-.02em;color:#fff}
+  .paper .subtitle{font-size:17px;color:#D3E3DA;max-width:40ch}
+  .paper .abstract{font-size:16px;line-height:1.6;color:#C9DBD1;border-left:3px solid var(--sun);padding-left:14px;max-width:56ch}
+  .paper .cite{font-size:14px;color:#A9C4B5;line-height:1.5}
+  .paper .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .paper .act{background:#fff;color:var(--ink);border-color:#fff}
+  .paper .act:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+  .paper .act.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .paper .act.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  @media (max-width:760px){ .paper{grid-template-columns:minmax(0,1fr)} }
+
   footer{background:var(--wall-deep);color:#fff;font-size:15px;padding:22px 0 34px;border-top:6px solid #26774B}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
@@ -136,6 +156,20 @@
   </section>
 
 
+  <section class="paper" aria-labelledby="paper-h">
+    <figure><img src="papers/matter-of-noise-cover.jpg" alt="A cassette player on a white plinth in a dark room, lit by a single spotlight." width="1000" height="838" loading="lazy"></figure>
+    <div class="body">
+      <p class="kind">Graduating paper · March 2026</p>
+      <h2 id="paper-h">The Matter of Noise</h2>
+      <p class="subtitle">Constructing immersive experience through analog and digital noise in contemporary art.</p>
+      <p class="abstract">Noise is usually treated as something unwanted. In sound art, it appears exactly when systems fail, distort or exceed their purpose, and it carries something a clean signal cannot. The paper follows two bodies of work, a disassembled cassette player and digitally distorted sound, and what each one does to the people standing in the room.</p>
+      <p class="cite">Jaemin Jung · Alberta University of the Arts<br>MADT 451: Advanced Practice in Media Arts · 15 pages</p>
+      <div class="acts">
+        <a class="act" href="papers/The-Matter-of-Noise-Jaemin-Jung.pdf" target="_blank" rel="noopener">Read the paper</a>
+        <a class="act ghost" href="papers/The-Matter-of-Noise-Jaemin-Jung.pdf" download>Download PDF</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
