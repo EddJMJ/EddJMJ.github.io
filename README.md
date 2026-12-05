@@ -14,3 +14,4 @@ Raid Tracker and Scribble Notes are Electron apps. Their builds are larger than 
 ## Writing
 
 - **The Matter of Noise** (graduating paper, Alberta University of the Arts, March 2026): [PDF](papers/The-Matter-of-Noise-Jaemin-Jung.pdf)
+- **Hope Over Fear** (portfolio: installation, photography, digital art, object design, 2022–2024): [portfolio/](portfolio/)
