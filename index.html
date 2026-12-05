@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>annyungchingudul — Windows apps</title>
+<meta name="description" content="Small Windows apps by annyungchingudul: Raid Tracker, Scribble Notepad, Wallpaper.">
+<style>
+  :root{
+    --bg:#f4f1ea; --ink:#1d1b18; --muted:#6b655c; --line:#d9d2c4;
+    --card:#fffdf8; --accent:#c2410c; --accent-ink:#fff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15140f; --ink:#ece7dc; --muted:#a39c8f; --line:#2e2b24; --card:#1d1b16; --accent:#fb923c; --accent-ink:#1d1b18; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:72px 24px 96px}
+  header h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+  header p{color:var(--muted);margin:0;max-width:52ch}
+  .apps{list-style:none;padding:0;margin:56px 0 0;display:grid;gap:16px}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;
+    display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:center}
+  .icon{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:28px;
+    background:color-mix(in srgb,var(--accent) 14%,transparent)}
+  .app h2{margin:0;font-size:1.2rem}
+  .app p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+  .meta{font-size:.8rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  .btn{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+    font-weight:600;text-decoration:none;white-space:nowrap}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .btn[aria-disabled="true"]{background:var(--line);color:var(--muted);pointer-events:none}
+  .note{margin-top:40px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+  .note code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  footer{margin-top:24px;font-size:.85rem;color:var(--muted)}
+  footer a{color:inherit}
+  @media (max-width:560px){ .app{grid-template-columns:48px 1fr} .app .btn{grid-column:1/-1;text-align:center} .icon{width:48px;height:48px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Windows apps</h1>
+    <p>직접 만든 작은 Windows 앱 모음. 압축을 풀고 .exe를 실행하면 됩니다. 설치 필요 없음.</p>
+  </header>
+
+  <ul class="apps" id="apps"></ul>
+
+  <p class="note">
+    처음 실행하면 Windows SmartScreen이 “Windows의 PC 보호” 창을 띄울 수 있습니다. 서명되지 않은 앱이라서 그렇습니다.
+    <strong>추가 정보 → 실행</strong>을 누르세요.<br>
+    Unsigned builds may trigger SmartScreen. Click <strong>More info → Run anyway</strong>.
+  </p>
+
+  <footer>
+    <a href="https://github.com/annyungchingudul">github.com/annyungchingudul</a>
+  </footer>
+</div>
+
+<script>
+  // Add or update apps here. "url" points at a GitHub Release asset; leave it empty to show "Coming soon".
+  const APPS = [
+    {
+      icon: "⚔️",
+      name: "Raid Tracker",
+      desc: "로스트아크 주간 레이드 트래커 · Lost Ark weekly raid tracker",
+      version: "1.0.0",
+      size: "103 MB",
+      url: "https://github.com/annyungchingudul/annyungchingudul.github.io/releases/download/raid-tracker-v1.0.0/RaidTracker-1.0.0-win-x64.zip"
+    },
+    {
+      icon: "✏️",
+      name: "Scribble Notepad",
+      desc: "Quick scribble notes on your desktop",
+      version: "",
+      size: "",
+      url: ""
+    },
+    {
+      icon: "🖼️",
+      name: "Wallpaper",
+      desc: "Desktop wallpaper app",
+      version: "",
+      size: "",
+      url: ""
+    }
+  ];
+
+  const list = document.getElementById("apps");
+  for (const a of APPS) {
+    const li = document.createElement("li");
+    li.className = "app";
+    const meta = [a.version && "v" + a.version, "Windows x64", a.size].filter(Boolean).join(" · ");
+    li.innerHTML = `
+      <div class="icon" aria-hidden="true"></div>
+      <div><h2></h2><p></p><div class="meta"></div></div>
+      <a class="btn"></a>`;
+    li.querySelector(".icon").textContent = a.icon;
+    li.querySelector("h2").textContent = a.name;
+    li.querySelector("p").textContent = a.desc;
+    li.querySelector(".meta").textContent = meta;
+    const btn = li.querySelector(".btn");
+    if (a.url) { btn.href = a.url; btn.textContent = "Download .zip"; }
+    else { btn.textContent = "Coming soon"; btn.setAttribute("aria-disabled", "true"); }
+    list.appendChild(li);
+  }
+</script>
+</body>
+</html>
