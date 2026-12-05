@@ -1,11 +1,11 @@
-# annyungchingudul.github.io
+# EddJMJ.github.io
 
-Windows apps by annyungchingudul. Live page: https://annyungchingudul.github.io
+Windows apps by EddJMJ. Live page: https://eddjmj.github.io
 
-| App | Download |
-|---|---|
-| Raid Tracker (로스트아크 주간 레이드 트래커) | [Releases](https://github.com/annyungchingudul/annyungchingudul.github.io/releases/tag/raid-tracker-v1.0.0) |
-| Scribble Notepad | Coming soon |
-| Desktop Clock (wallpaper clock widget) | [DesktopClock.zip](downloads/DesktopClock.zip) · [source](apps/desktop-clock) |
+| App | Download | Source |
+|---|---|---|
+| Raid Tracker (로스트아크 주간 레이드 트래커) | [Release](https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/raid-tracker-v1.0.0) | — |
+| Desktop Clock (wallpaper clock widget) | [DesktopClock.zip](downloads/DesktopClock.zip) | [apps/desktop-clock](apps/desktop-clock) |
+| Scribble Notes (notepad with drawing) | [Release](https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/scribble-notes-v1.0.0) | [apps/scribble-notes](apps/scribble-notes) |
 
-Raid Tracker lives in GitHub Releases because its `.exe` is larger than GitHub's 100 MB file limit.
+Raid Tracker and Scribble Notes are Electron apps. Their builds are larger than GitHub's 100 MB file limit, so they live in GitHub Releases.

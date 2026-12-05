@@ -1,0 +1,14 @@
+{
+  "name": "scribble-notes",
+  "productName": "Scribble Notes",
+  "version": "1.0.0",
+  "description": "Notepad with drawing. Runs as a window, a sticky note, or a side-docked panel, and lives in the system tray.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.5.0"
+  }
+}

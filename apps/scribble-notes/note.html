@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Scribble Notes</title>
+  <link rel="stylesheet" href="note.css">
+</head>
+<body class="mode-window tool-type">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-hl" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></symbol>
+      <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></symbol>
+      <symbol id="i-clear" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V17h14v-1.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+      <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+      <symbol id="i-sticky" viewBox="0 0 24 24"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5Z"/><path d="M15 3v6h6"/></symbol>
+      <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="titlebar">
+    <input id="title" placeholder="Untitled note" spellcheck="false" maxlength="200">
+    <div class="tb-btns">
+      <button class="ib" id="btnNew" title="New note (Ctrl+N)"><svg><use href="#i-plus"/></svg></button>
+      <div class="seg" id="modeSeg" role="group" aria-label="Note mode">
+        <button class="ib" data-mode="window" title="Window mode"><svg><use href="#i-window"/></svg></button>
+        <button class="ib" data-mode="sticky" title="Sticky note mode"><svg><use href="#i-sticky"/></svg></button>
+        <button class="ib" data-mode="side" title="Dock to screen side"><svg><use href="#i-side"/></svg></button>
+      </div>
+      <button class="ib" id="btnPin" title="Keep on top"><svg><use href="#i-pin"/></svg></button>
+      <button class="ib" id="btnTools" title="Show/hide toolbar"><svg><use href="#i-tools"/></svg></button>
+      <button class="ib" id="btnMin" title="Minimize"><svg><use href="#i-min"/></svg></button>
+      <button class="ib close" id="btnClose" title="Close (note is kept, reopen from tray)"><svg><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="toolbar" id="toolbar">
+    <div class="seg" id="toolSeg" role="group" aria-label="Tool">
+      <button class="ib" data-tool="type" title="Type text (Esc)"><svg><use href="#i-type"/></svg></button>
+      <button class="ib" data-tool="pen" title="Pen (P)"><svg><use href="#i-pen"/></svg></button>
+      <button class="ib" data-tool="hl" title="Highlighter (H)"><svg><use href="#i-hl"/></svg></button>
+      <button class="ib" data-tool="eraser" title="Eraser (E)"><svg><use href="#i-eraser"/></svg></button>
+    </div>
+    <div class="pen-colors" id="penColors"></div>
+    <label class="custom-color" title="Custom pen color">
+      <input type="color" id="penCustom" value="#1f2937">
+    </label>
+    <input type="range" id="size" min="1" max="24" value="3" title="Pen size">
+    <span class="sep"></span>
+    <button class="ib" id="btnUndo" title="Undo drawing (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
+    <button class="ib" id="btnRedo" title="Redo drawing (Ctrl+Y)"><svg><use href="#i-redo"/></svg></button>
+    <button class="ib" id="btnClear" title="Clear drawing"><svg><use href="#i-clear"/></svg></button>
+    <span class="grow"></span>
+    <button class="ib" id="btnPaper" title="Background color and paper"><svg><use href="#i-palette"/></svg></button>
+  </nav>
+
+  <section class="popover" id="paperPop" hidden>
+    <h3>Background color</h3>
+    <div class="swatches" id="bgSwatches"></div>
+    <label class="row">Custom <input type="color" id="bgCustom"></label>
+    <h3>Paper</h3>
+    <div class="papers" id="papers"></div>
+    <div class="dock-row" id="dockRow">
+      <h3>Dock side</h3>
+      <div class="seg">
+        <button class="txt" data-dock="left">Left</button>
+        <button class="txt" data-dock="right">Right</button>
+      </div>
+    </div>
+    <div class="pop-foot">
+      <button class="txt" id="btnNewSticky">New sticky</button>
+      <button class="txt danger" id="btnDelete">Delete note</button>
+    </div>
+  </section>
+
+  <main class="paper-wrap" id="wrap">
+    <textarea id="text" class="paper-lined" placeholder="Type here, or pick the pen to draw…" spellcheck="true"></textarea>
+    <canvas id="base"></canvas>
+    <canvas id="live"></canvas>
+  </main>
+
+  <script src="note.js"></script>
+</body>
+</html>
