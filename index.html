@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EddJMJ — Windows apps</title>
+<title>EddJMJ — Apps</title>
 <meta name="description" content="Small Windows apps by EddJMJ: Raid Tracker, Desktop Clock, Scribble Notepad.">
 <style>
   :root{
@@ -41,8 +41,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Windows apps</h1>
-    <p>직접 만든 작은 Windows 앱 모음. 압축을 풀고 .exe를 실행하면 됩니다. 설치 필요 없음.</p>
+    <h1>Apps</h1>
+    <p>직접 만든 작은 앱 모음. Windows 앱은 압축을 풀고 실행하면 됩니다(설치 필요 없음). 웹 앱은 브라우저에서 바로 열립니다.</p>
   </header>
 
   <ul class="apps" id="apps"></ul>
@@ -61,6 +61,16 @@
 <script>
   // Add or update apps here. "url" points at a GitHub Release asset; leave it empty to show "Coming soon".
   const APPS = [
+    {
+      icon: "🍾",
+      name: "Glass Bottle Granular Synth",
+      desc: "유리병 소리를 녹음해 그레인 구름으로 연주 · Record a glass bottle and play it as a cloud of tuned grains.",
+      version: "",
+      platform: "Web · runs in your browser",
+      size: "",
+      url: "glass-synth/",
+      label: "Open"
+    },
     {
       icon: "⚔️",
       name: "Raid Tracker",
@@ -91,7 +101,7 @@
   for (const a of APPS) {
     const li = document.createElement("li");
     li.className = "app";
-    const meta = [a.version && "v" + a.version, "Windows x64", a.size].filter(Boolean).join(" · ");
+    const meta = [a.version && "v" + a.version, a.platform || "Windows x64", a.size].filter(Boolean).join(" · ");
     li.innerHTML = `
       <div class="icon" aria-hidden="true"></div>
       <div><h2></h2><p></p><div class="meta"></div></div>
@@ -101,7 +111,7 @@
     li.querySelector("p").textContent = a.desc;
     li.querySelector(".meta").textContent = meta;
     const btn = li.querySelector(".btn");
-    if (a.url) { btn.href = a.url; btn.textContent = "Download .zip"; }
+    if (a.url) { btn.href = a.url; btn.textContent = a.label || "Download"; }
     else { btn.textContent = "Coming soon"; btn.setAttribute("aria-disabled", "true"); }
     list.appendChild(li);
   }

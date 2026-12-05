@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Glass bottle granular synthesizer — record any sound and transform it into spatial, musical grain clouds.">
+<meta property="og:title" content="Glass Bottle Granular Synth">
+<meta property="og:description" content="Record a glass bottle and turn it into granular music. Scale quantize, binaural panning, 5th harmony and more.">
+<meta name="theme-color" content="#E3EBE6">
+<title>Glass Bottle Granular Synth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --frost:#E3EBE6;      /* page: frosted glass */
+    --pane:#F2F6F3;       /* control surface */
+    --bottle:#123629;     /* ink, deep bottle green */
+    --glass:#3F7D64;      /* active glass green */
+    --glass-soft:#CFE0D7; /* active fills */
+    --amber:#C2651A;      /* recording only */
+    --hair:#B7C9BF;       /* lines */
+    --muted:#5B7469;      /* secondary text (AA on pane) */
+    --r-lg:22px; --r-sm:8px;
+    --font:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--frost)}
+  body{
+    font-family:var(--font);color:var(--bottle);font-size:15px;line-height:1.45;
+    min-height:100vh;padding:clamp(16px,4vw,48px);
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(255,255,255,.7), transparent 60%),
+      var(--frost);
+  }
+  .app{max-width:1120px;margin:0 auto}
+
+  /* Title */
+  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(18px,3vw,28px)}
+  h1{
+    font-size:clamp(30px,5.2vw,58px);line-height:.95;letter-spacing:-.025em;
+    font-weight:750;font-variation-settings:"wdth" 75;
+  }
+  .sub{color:var(--muted);max-width:38ch;font-size:15px}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+  @media (max-width:860px){ .layout{grid-template-columns:minmax(0,1fr)} }
+
+  /* ── Bottle window (the one bold element) ── */
+  .window{
+    position:sticky;top:clamp(16px,4vw,48px);
+    background:var(--bottle);color:#E6F0EA;border-radius:var(--r-lg);
+    padding:18px;display:grid;gap:14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  @media (max-width:860px){ .window{position:static} }
+  .scope{position:relative;border-radius:14px;overflow:hidden;background:#0C281E}
+  canvas{display:block;width:100%;height:clamp(240px,38vw,380px)}
+  .scope-key{
+    position:absolute;left:14px;bottom:10px;right:14px;display:flex;justify-content:space-between;
+    font-size:12px;color:rgba(214,234,223,.55);pointer-events:none
+  }
+  .scope-key .pitch{position:absolute;left:0;bottom:calc(100% + 4px);writing-mode:vertical-rl;transform:rotate(180deg)}
+
+  /* Level meter */
+  .level{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;font-size:13px}
+  .level .name{color:rgba(214,234,223,.7)}
+  .mtrack{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+  .mbar{height:100%;width:0%;border-radius:3px;background:#5FA383;transition:width .03s linear}
+  .mdb{font-variant-numeric:tabular-nums;color:#E6F0EA;min-width:62px;text-align:right}
+  .cdown{color:#F0A462;font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
+
+  /* Status */
+  .status{font-size:14px;line-height:1.4;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);color:rgba(230,240,234,.86);min-height:42px}
+  .status.ok{background:rgba(95,163,131,.18);color:#D6F0E2}
+  .status.err{background:rgba(210,90,70,.2);color:#FFD5CB}
+  .status.rec{background:rgba(194,101,26,.28);color:#FFE2C8}
+  .status.warn{background:rgba(214,170,70,.18);color:#FBE7B8}
+
+  /* Transport */
+  .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    font:inherit;font-size:14px;font-weight:600;border-radius:999px;cursor:pointer;
+    padding:11px 18px;border:1.5px solid rgba(230,240,234,.28);background:transparent;color:#E6F0EA;
+    transition:background-color .15s,border-color .15s,color .15s;
+  }
+  .btn:not(:disabled):hover{border-color:rgba(230,240,234,.6)}
+  .btn:disabled{opacity:.32;cursor:not-allowed}
+  .btn:focus-visible,.sw:focus-visible,.seg button:focus-visible,.bottle-btn:focus-visible,input[type=range]:focus-visible{outline:2.5px solid var(--amber);outline-offset:2px}
+  .b-play{background:#E6F0EA;color:var(--bottle);border-color:#E6F0EA;padding-inline:26px}
+  .b-play:not(:disabled):hover{background:#fff}
+  .b-play.on{background:#7FC4A2;border-color:#7FC4A2}
+  .b-rec{border-color:rgba(240,164,98,.6);color:#F7C597}
+  .b-rec.live{background:var(--amber);border-color:var(--amber);color:#fff;animation:pulse .9s ease-in-out infinite}
+  .b-mic.done{border-style:dashed}
+  @keyframes pulse{50%{opacity:.7}}
+
+  /* ── Control pane ── */
+  .pane{background:var(--pane);border-radius:var(--r-lg);border:1px solid var(--hair);overflow:hidden}
+  .group{padding:18px 20px 20px}
+  .group + .group{border-top:1px solid var(--hair)}
+  .group h2{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+  .group .note{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+  /* Example bottles */
+  .bottles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  @media (max-width:520px){ .bottles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .bottle-btn{
+    font:inherit;text-align:left;cursor:pointer;border-radius:14px;border:1.5px solid var(--hair);
+    background:#fff;color:var(--bottle);padding:10px 10px 12px;display:grid;gap:6px;align-content:start;
+    transition:border-color .15s,background-color .15s;
+  }
+  .bottle-btn:hover{border-color:var(--glass)}
+  .bottle-btn svg{width:22px;height:40px}
+  .bottle-btn b{font-size:14px;font-weight:650;line-height:1.15}
+  .bottle-btn span{font-size:12px;color:var(--muted);line-height:1.3}
+  .bottle-btn.ex-active{border-color:var(--bottle);background:var(--glass-soft)}
+
+  /* Feature switches */
+  .switches{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+  @media (max-width:420px){ .switches{grid-template-columns:1fr} }
+  .sw{
+    font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;
+    display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 0;border-radius:var(--r-sm);
+  }
+  .sw .track{margin-top:2px;width:34px;height:20px;border-radius:10px;background:#C9D6CF;position:relative;transition:background-color .15s}
+  .sw .track::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(18,54,41,.3);transition:transform .15s}
+  .sw.on .track{background:var(--glass)}
+  .sw.on .track::after{transform:translateX(14px)}
+  .sw b{display:block;font-size:14px;font-weight:600}
+  .sw span{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+
+  /* Scale segmented control */
+  .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .seg-label{font-size:14px;font-weight:600;margin-top:16px}
+  .seg button{
+    font:inherit;font-size:13px;font-weight:550;cursor:pointer;border-radius:999px;
+    padding:6px 13px;border:1.5px solid var(--hair);background:#fff;color:var(--bottle);
+  }
+  .seg button:hover{border-color:var(--glass)}
+  .seg button.active{background:var(--bottle);border-color:var(--bottle);color:#fff}
+
+  /* Sliders */
+  .row{display:grid;grid-template-columns:118px 1fr 58px;align-items:center;gap:12px;padding:7px 0}
+  .lbl{font-size:14px}
+  .vl{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--glass) var(--fill,50%),#C9D6CF var(--fill,50%))}
+  input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#C9D6CF}
+  input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--glass)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff;border:2px solid var(--bottle)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--bottle)}
+
+  .tip{font-size:13px;color:var(--muted);margin-top:14px;max-width:60ch}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Glass Bottle<br>Granular Synth</h1>
+    <p class="sub">Tap a bottle into your mic, then play the recording back as a cloud of tiny, tuned grains.</p>
+  </header>
+
+  <div class="layout">
+    <!-- Bottle window -->
+    <section class="window" aria-label="Recording and playback">
+      <div class="scope">
+        <canvas id="cv" aria-label="Recording waveform with live grains"></canvas>
+        <div class="scope-key" aria-hidden="true"><span>start of recording</span><span>end</span></div>
+      </div>
+
+      <div class="level">
+        <span class="name">Mic level<span id="cdown" class="cdown"></span></span>
+        <div class="mtrack"><div class="mbar" id="mBar"></div></div>
+        <span class="mdb" id="dbVal">— dB</span>
+      </div>
+
+      <div id="st" class="status" role="status" aria-live="polite">Connect your mic to record a bottle, or pick an example bottle.</div>
+
+      <div class="btns">
+        <button class="btn b-mic" id="bMic">Connect mic</button>
+        <button class="btn b-rec" id="bRec" disabled>Record 2 s</button>
+        <button class="btn b-play" id="bPlay" disabled>Play</button>
+        <button class="btn b-stop" id="bStop" disabled>Stop</button>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <div class="pane">
+      <section class="group">
+        <h2>Example bottles</h2>
+        <p class="note">No mic? Each one is a synthesized glass sound with its own settings. It plays right away.</p>
+        <div id="examples-grid" class="bottles"></div>
+      </section>
+
+      <section class="group">
+        <h2>Musical features</h2>
+        <div class="switches">
+          <button class="sw on" id="mc-scale" aria-pressed="true" onclick="toggleMusic('scale')"><i class="track"></i><span><b>Scale quantize</b><span>Lock every grain to the scale</span></span></button>
+          <button class="sw on" id="mc-lfo" aria-pressed="true" onclick="toggleMusic('lfo')"><i class="track"></i><span><b>Rhythm gating</b><span>LFO pulses the grain density</span></span></button>
+          <button class="sw on" id="mc-pan" aria-pressed="true" onclick="toggleMusic('pan')"><i class="track"></i><span><b>Binaural pan</b><span>Sound sweeps between ears</span></span></button>
+          <button class="sw on" id="mc-fifth" aria-pressed="true" onclick="toggleMusic('fifth')"><i class="track"></i><span><b>5th harmony</b><span>Adds a layer 7 semitones up</span></span></button>
+          <button class="sw on" id="mc-sweep" aria-pressed="true" onclick="toggleMusic('sweep')"><i class="track"></i><span><b>Position sweep</b><span>Slowly scans the recording</span></span></button>
+          <button class="sw" id="mc-freeze" aria-pressed="false" onclick="toggleMusic('freeze')"><i class="track"></i><span><b>Freeze</b><span>Holds one spot in the recording</span></span></button>
+        </div>
+        <p class="seg-label" id="scaleLbl">Scale</p>
+        <div class="seg" role="group" aria-labelledby="scaleLbl">
+          <button class="sc active" data-s="pentatonic">Pentatonic</button>
+          <button class="sc" data-s="minor">Natural minor</button>
+          <button class="sc" data-s="major">Major</button>
+          <button class="sc" data-s="chromatic">Chromatic</button>
+          <button class="sc" data-s="fifths">5th stack</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Grain</h2>
+        <div class="row"><label class="lbl" for="sGs">Grain size</label><input type="range" id="sGs" min="10" max="400" value="100"><span class="vl" id="vGs">100ms</span></div>
+        <div class="row"><label class="lbl" for="sDn">Density</label><input type="range" id="sDn" min="1" max="30" value="10"><span class="vl" id="vDn">10/s</span></div>
+        <div class="row"><label class="lbl" for="sPs">Pitch range</label><input type="range" id="sPs" min="0" max="24" value="7"><span class="vl" id="vPs">7st</span></div>
+        <div class="row"><label class="lbl" for="sPj">Position jitter</label><input type="range" id="sPj" min="0" max="100" value="35"><span class="vl" id="vPj">35%</span></div>
+      </section>
+
+      <section class="group">
+        <h2>Motion</h2>
+        <div class="row"><label class="lbl" for="sPp">Playback position</label><input type="range" id="sPp" min="0" max="100" value="40"><span class="vl" id="vPp">40%</span></div>
+        <div class="row"><label class="lbl" for="sLfo">LFO speed</label><input type="range" id="sLfo" min="1" max="40" value="8"><span class="vl" id="vLfo">0.8s</span></div>
+        <p class="tip">Playback position is used when Position sweep is off, or when Freeze is on.</p>
+      </section>
+
+      <section class="group">
+        <h2>Space and output</h2>
+        <div class="row"><label class="lbl" for="sRv">Reverb mix</label><input type="range" id="sRv" min="0" max="100" value="50"><span class="vl" id="vRv">50%</span></div>
+        <div class="row"><label class="lbl" for="sVol">Volume</label><input type="range" id="sVol" min="0" max="150" value="85"><span class="vl" id="vVol">85%</span></div>
+        <p class="tip">Recording tip: tap the side, the edge and the neck within the 2 seconds. Keep the level bar out of the red.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Scale 정의 (반음 인터벌, 옥타브 반복)
+const SCALES={
+  pentatonic:[0,3,5,7,10],
+  minor:[0,2,3,5,7,8,10],
+  major:[0,2,4,5,7,9,11],
+  chromatic:[0,1,2,3,4,5,6,7,8,9,10,11],
+  fifths:[0,7,2,9,4],
+};
+let currentScale='pentatonic';
+let musicFlags={scale:true,lfo:true,pan:true,fifth:true,sweep:true,freeze:false};
+
+// 주어진 반음 값을 현재 Scale에 가장 가까운 값으로 퀀타이즈
+function quantizeSemitone(st){
+  if(!musicFlags.scale) return st;
+  const sc=SCALES[currentScale];
+  const oct=Math.floor(st/12)*12;
+  const rem=((st%12)+12)%12;
+  let best=sc[0], bestDist=Math.abs(rem-sc[0]);
+  sc.forEach(n=>{ const d=Math.min(Math.abs(rem-n),12-Math.abs(rem-n)); if(d<bestDist){bestDist=d;best=n;} });
+  return oct+best;
+}
+
+// LFO 상태
+let lfoPhase=0;
+let lfoRate=1.25; // Hz — 슬라이더 기본값 8 → 1/(8/10)=1.25
+
+// 패닝 스윕 상태
+let panPhase=0;
+
+// Position Sweep 상태
+let sweepPhase=0;
+let sweepPos=0.5;
+
+// AudioContext & 노드
+let actx, micStream, micBuf, mediaRecorder, recChunks=[];
+let playing=false, recording=false, grainTimer=null;
+let analyser, micAnalyser, vizBuf, masterGain, dry, wet, rev;
+
+// Visual state: recorded waveform peaks + recent grains
+let wavePeaks=null;
+const grains=[]; // {pos (0..1), st (semitones), t (ms), dur (s), fifth}
+
+const cv=document.getElementById('cv');
+const gx=cv.getContext('2d');
+const st=document.getElementById('st');
+const bMic=document.getElementById('bMic');
+const bRec=document.getElementById('bRec');
+const bPlay=document.getElementById('bPlay');
+const bStop=document.getElementById('bStop');
+const mBar=document.getElementById('mBar');
+const dbVal=document.getElementById('dbVal');
+const cdown=document.getElementById('cdown');
+
+const p=id=>parseFloat(document.getElementById(id).value);
+
+// Slider fill (WebKit track)
+function paintFill(el){ const pct=(el.value-el.min)/(el.max-el.min)*100; el.style.setProperty('--fill',pct+'%'); }
+document.querySelectorAll('input[type=range]').forEach(paintFill);
+
+// 슬라이더
+[['sGs','vGs',v=>v+'ms'],['sDn','vDn',v=>v+'/s'],['sPs','vPs',v=>v+'st'],
+ ['sPj','vPj',v=>v+'%'],['sPp','vPp',v=>v+'%'],
+ ['sLfo','vLfo',v=>(v/10).toFixed(1)+'s'],
+ ['sRv','vRv',v=>v+'%'],['sVol','vVol',v=>v+'%']
+].forEach(([sid,vid,fmt])=>{
+  document.getElementById(sid).oninput=e=>{
+    paintFill(e.target);
+    document.getElementById(vid).textContent=fmt(e.target.value);
+    if(sid==='sDn'&&playing){ stopGrains(); playing=true; startGrains(); }
+    if(sid==='sLfo') lfoRate=1/(e.target.value/10);
+    if(sid==='sRv'&&wet&&dry){wet.gain.value=e.target.value/100;dry.gain.value=1-e.target.value/100;}
+    if(sid==='sVol'&&masterGain) masterGain.gain.value=e.target.value/100;
+  };
+});
+
+// Scale 버튼
+document.querySelectorAll('.sc').forEach(b=>{
+  b.setAttribute('aria-pressed',b.classList.contains('active'));
+  b.onclick=()=>{
+    document.querySelectorAll('.sc').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});
+    b.classList.add('active'); b.setAttribute('aria-pressed','true');
+    currentScale=b.dataset.s;
+  };
+});
+
+// 음악 기능 토글
+function setFlagUI(key){
+  const el=document.getElementById('mc-'+key);
+  el.classList.toggle('on',musicFlags[key]);
+  el.setAttribute('aria-pressed',musicFlags[key]);
+}
+function toggleMusic(key){
+  musicFlags[key]=!musicFlags[key];
+  setFlagUI(key);
+}
+
+// AudioContext 초기화
+async function initAudio(){
+  if(actx) return;
+  actx=new(window.AudioContext||window.webkitAudioContext)();
+  masterGain=actx.createGain(); masterGain.gain.value=p('sVol')/100;
+  analyser=actx.createAnalyser(); analyser.fftSize=512;
+  vizBuf=new Uint8Array(analyser.fftSize);
+  const irLen=actx.sampleRate*2.5;
+  const ir=actx.createBuffer(2,irLen,actx.sampleRate);
+  for(let c=0;c<2;c++){
+    const d=ir.getChannelData(c);
+    for(let i=0;i<irLen;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/irLen,1.8);
+  }
+  rev=actx.createConvolver(); rev.buffer=ir;
+  dry=actx.createGain(); dry.gain.value=1-p('sRv')/100;
+  wet=actx.createGain(); wet.gain.value=p('sRv')/100;
+  masterGain.connect(dry); masterGain.connect(rev);
+  dry.connect(analyser); rev.connect(wet); wet.connect(analyser);
+  analyser.connect(actx.destination);
+}
+
+// Peaks of the loaded buffer, for drawing
+function computePeaks(buf,n=480){
+  const d=buf.getChannelData(0), step=Math.max(1,Math.floor(d.length/n)), out=new Float32Array(n);
+  let max=0;
+  for(let i=0;i<n;i++){
+    let m=0; const s=i*step;
+    for(let j=0;j<step&&s+j<d.length;j++){ const v=Math.abs(d[s+j]); if(v>m)m=v; }
+    out[i]=m; if(m>max)max=m;
+  }
+  if(max>0) for(let i=0;i<n;i++) out[i]/=max;
+  return out;
+}
+function setBuffer(buf){ micBuf=buf; wavePeaks=computePeaks(buf); grains.length=0; }
+
+let monitorStream=null;
+
+function setupMicLevel(stream){
+  micAnalyser=actx.createAnalyser(); micAnalyser.fftSize=1024;
+  const src=actx.createMediaStreamSource(stream);
+  src.connect(micAnalyser);
+}
+
+bMic.onclick=async()=>{
+  try{
+    const constraints={audio:true};
+    micStream=await navigator.mediaDevices.getUserMedia(constraints);
+    await initAudio();
+    if(actx.state==='suspended') await actx.resume();
+    // Separate stream just for level monitoring — keeps micStream clean for MediaRecorder
+    monitorStream=await navigator.mediaDevices.getUserMedia(constraints);
+    setupMicLevel(monitorStream);
+    st.className='status ok';
+    st.textContent='Mic connected. Tap the bottle to check the level bar, then press Record.';
+    bRec.disabled=false; bMic.disabled=true; bMic.classList.add('done'); bMic.textContent='Mic connected';
+  }catch(e){
+    st.className='status err';
+    st.textContent='Mic access was blocked ('+e.message+'). Allow the microphone in your browser\'s site settings, then try again.';
+  }
+};
+
+bRec.onclick=async()=>{
+  if(recording||!micStream) return;
+  if(actx.state==='suspended') await actx.resume();
+  recording=true; recChunks=[];
+  bRec.classList.add('live'); bRec.textContent='Recording…';
+  bPlay.disabled=true;
+  st.className='status rec'; st.textContent='Recording. Tap the side, the edge and the neck.';
+
+  let sec=2; cdown.textContent=' '+sec;
+  const tick=setInterval(()=>{ sec--; cdown.textContent=sec>0?' '+sec:''; if(sec<=0) clearInterval(tick); },1000);
+
+  const mimeType=(()=>{
+    const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'];
+    return types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+  })();
+
+  try{ mediaRecorder=new MediaRecorder(micStream,{mimeType}); }
+  catch(e){ mediaRecorder=new MediaRecorder(micStream); }
+
+  mediaRecorder.ondataavailable=e=>{ if(e.data&&e.data.size>0) recChunks.push(e.data); };
+  mediaRecorder.onstop=async()=>{
+    clearInterval(tick); cdown.textContent='';
+    const blob=new Blob(recChunks,{type:mediaRecorder.mimeType||'audio/mp4'});
+    if(blob.size<1000){
+      recording=false; bRec.classList.remove('live'); bRec.textContent='Record again';
+      st.className='status err';
+      st.textContent='No sound was captured ('+blob.size+' B). Check that the mic is allowed and the level bar moves, then record again.';
+      return;
+    }
+    try{
+      setBuffer(await actx.decodeAudioData(await blob.arrayBuffer()));
+      recording=false;
+      bRec.classList.remove('live'); bRec.textContent='Record again';
+      bPlay.disabled=false; bStop.disabled=false;
+      document.querySelectorAll('.ex-card').forEach(c=>c.classList.remove('ex-active'));
+      st.className='status ok';
+      st.textContent='Recorded '+micBuf.duration.toFixed(2)+' s ('+Math.round(blob.size/1024)+' KB). Press Play.';
+    }catch(err){
+      recording=false; bRec.classList.remove('live'); bRec.textContent='Record again';
+      st.className='status err'; st.textContent='The recording couldn\'t be read ('+err.message+'). Record again.';
+    }
+  };
+  mediaRecorder.start(100);
+  setTimeout(()=>{ if(mediaRecorder&&mediaRecorder.state==='recording') mediaRecorder.stop(); },2000);
+};
+
+// ── 핵심: grain 스케줄러 ──
+function scheduleGrain(isFifth=false){
+  if(!micBuf||!actx) return;
+  const gs=p('sGs')/1000;
+  const ps=p('sPs');
+  const pj=p('sPj')/100;
+  const dur=micBuf.duration;
+
+  // Position Sweep 적용
+  let pp=musicFlags.sweep ? sweepPos : p('sPp')/100;
+  if(musicFlags.freeze) pp=p('sPp')/100; // 프리즈면 슬라이더 위치 고정
+
+  const jit=(Math.random()*2-1)*pj*dur*0.5;
+  const start=Math.max(0,Math.min(pp*dur+jit, dur-Math.max(gs,0.01)));
+
+  const src=actx.createBufferSource();
+  src.buffer=micBuf;
+
+  // Scale Quantize or 랜덤 피치
+  let rawSt=(Math.random()*2-1)*ps;
+  if(isFifth) rawSt+=7; // 5도 위
+  const finalSt=quantizeSemitone(Math.round(rawSt));
+  src.playbackRate.value=Math.pow(2, finalSt/12);
+
+  const env=actx.createGain();
+  const now=actx.currentTime;
+  const atk=gs*.15, rel=gs*.35;
+  env.gain.setValueAtTime(0,now);
+  env.gain.linearRampToValueAtTime(isFifth?0.35:0.55, now+atk);
+  env.gain.setValueAtTime(isFifth?0.35:0.55, now+gs-rel);
+  env.gain.exponentialRampToValueAtTime(0.001, now+gs);
+
+  const pan=actx.createStereoPanner();
+  if(musicFlags.pan){
+    pan.pan.value=Math.sin(panPhase)*(isFifth?0.6:0.92);
+  } else {
+    pan.pan.value=(Math.random()*2-1)*0.88;
+  }
+
+  src.connect(env); env.connect(pan); pan.connect(masterGain);
+  src.start(now, start, gs+0.02);
+
+  grains.push({pos:start/dur, st:finalSt, t:performance.now(), dur:gs, fifth:isFifth});
+  if(grains.length>220) grains.shift();
+}
+
+// ── 메인 grain 루프 (requestAnimationFrame 기반) ──
+let rafId=null;
+let lastTs=0;
+const DT=1/60;
+
+function grainLoop(ts){
+  if(!playing){ rafId=null; return; }
+  rafId=requestAnimationFrame(grainLoop);
+
+  const dt=(ts-lastTs)/1000 || DT;
+  lastTs=ts;
+
+  lfoPhase+=dt*lfoRate*Math.PI*2;
+  panPhase+=dt*0.42; // 0.42Hz 패닝 스윕
+
+  // Position Sweep (매우 느리게 — 8초 주기)
+  if(musicFlags.sweep&&!musicFlags.freeze){
+    sweepPhase+=dt*0.125;
+    sweepPos=0.5+0.45*Math.sin(sweepPhase);
+  }
+
+  // LFO 게이팅
+  const lfoVal=musicFlags.lfo ? (Math.sin(lfoPhase)*0.5+0.5) : 1.0;
+  const dn=p('sDn');
+  const grainProb=dn*dt*lfoVal;
+
+  if(Math.random()<grainProb){
+    scheduleGrain(false);
+    if(musicFlags.fifth&&Math.random()<0.5) scheduleGrain(true);
+  }
+}
+
+function startGrains(){
+  if(rafId) return;
+  lastTs=performance.now();
+  rafId=requestAnimationFrame(grainLoop);
+}
+function stopGrains(){ playing=false; if(rafId){cancelAnimationFrame(rafId);rafId=null;} }
+
+bPlay.onclick=async()=>{
+  if(!micBuf){ st.className='status warn'; st.textContent='Record a bottle or pick an example first.'; return; }
+  if(actx.state==='suspended') await actx.resume();
+  playing=true;
+  bPlay.classList.add('on'); bPlay.textContent='Playing';
+  bStop.disabled=false;
+  st.className='status ok'; st.textContent='Playing. Flip the switches and move the sliders while it runs.';
+  startGrains();
+};
+
+bStop.onclick=()=>{
+  stopGrains();
+  bPlay.classList.remove('on'); bPlay.textContent='Play';
+  st.className='status'; st.textContent='Stopped.';
+};
+
+// 레벨 미터
+const micLvBuf=new Uint8Array(1024);
+function updateMeter(){
+  if(!micAnalyser) return;
+  micAnalyser.getByteTimeDomainData(micLvBuf);
+  let sum=0;
+  for(let i=0;i<micLvBuf.length;i++){const v=(micLvBuf[i]-128)/128; sum+=v*v;}
+  const rms=Math.sqrt(sum/micLvBuf.length);
+  const db=rms>0.000001?Math.max(-60,20*Math.log10(rms)):-60;
+  const pct=Math.max(0,Math.min(100,(db+60)/60*100));
+  mBar.style.width=pct+'%';
+  mBar.style.background=pct>90?'#E0604A':pct>70?'#E2B04A':'#5FA383';
+  dbVal.textContent=db>-59?db.toFixed(1)+' dB':'— dB';
+}
+
+// ── 캔버스: recording + grain cloud ──
+function resize(){
+  const dpr=devicePixelRatio||1;
+  cv.width=cv.offsetWidth*dpr; cv.height=cv.offsetHeight*dpr;
+  gx.setTransform(dpr,0,0,dpr,0,0);
+}
+resize(); window.addEventListener('resize',resize);
+const W=()=>cv.offsetWidth, H=()=>cv.offsetHeight;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const micViz=new Uint8Array(1024);
+
+function draw(){
+  requestAnimationFrame(draw);
+  updateMeter();
+  const w=W(), h=H(), mid=h*0.56, pad=14;
+  gx.clearRect(0,0,w,h);
+
+  // pitch guide lines (every 6 semitones across ±24)
+  gx.strokeStyle='rgba(214,234,223,.07)'; gx.lineWidth=1;
+  for(let s=-24;s<=24;s+=6){
+    const y=mid - s/24*(h*0.42);
+    gx.beginPath(); gx.moveTo(0,y); gx.lineTo(w,y); gx.stroke();
+  }
+
+  if(wavePeaks){
+    // recorded waveform, mirrored, like liquid in glass
+    const n=wavePeaks.length, amp=h*0.2;
+    gx.beginPath(); gx.moveTo(pad,mid);
+    for(let i=0;i<n;i++) gx.lineTo(pad+(w-2*pad)*i/(n-1), mid-wavePeaks[i]*amp);
+    for(let i=n-1;i>=0;i--) gx.lineTo(pad+(w-2*pad)*i/(n-1), mid+wavePeaks[i]*amp);
+    gx.closePath(); gx.fillStyle='rgba(127,196,162,.16)'; gx.fill();
+
+    // playhead / scan position
+    const pp=(musicFlags.sweep&&!musicFlags.freeze)?sweepPos:p('sPp')/100;
+    const px=pad+(w-2*pad)*pp;
+    gx.strokeStyle='rgba(240,164,98,.75)'; gx.lineWidth=1.5;
+    gx.beginPath(); gx.moveTo(px,8); gx.lineTo(px,h-30); gx.stroke();
+    // jitter window
+    const jw=(w-2*pad)*p('sPj')/100*0.5;
+    gx.fillStyle='rgba(240,164,98,.07)'; gx.fillRect(px-jw,8,jw*2,h-38);
+
+    // grains: x = where in the recording, y = pitch, size = grain length, fade = age
+    const now=performance.now();
+    for(let i=grains.length-1;i>=0;i--){
+      const g=grains[i], age=(now-g.t)/1000, life=reduceMotion?0.4:1.6;
+      if(age>life){ grains.splice(i,1); continue; }
+      const a=1-age/life;
+      const x=pad+(w-2*pad)*g.pos;
+      const y=mid - Math.max(-24,Math.min(24,g.st))/24*(h*0.42) - (reduceMotion?0:age*10);
+      const r=3+g.dur*40;
+      gx.beginPath(); gx.arc(x,y,r*(reduceMotion?1:(0.6+age*0.6)),0,Math.PI*2);
+      if(g.fifth){ gx.strokeStyle=`rgba(240,196,140,${a*.9})`; gx.lineWidth=1.5; gx.stroke(); }
+      else { gx.fillStyle=`rgba(200,240,220,${a*.75})`; gx.fill(); }
+    }
+  } else if(micAnalyser){
+    // no recording yet: show the live mic
+    micAnalyser.getByteTimeDomainData(micViz);
+    gx.beginPath(); gx.strokeStyle='rgba(200,240,220,.7)'; gx.lineWidth=1.5;
+    for(let i=0;i<micViz.length;i++){
+      const x=w*i/(micViz.length-1), y=mid+(micViz[i]/128-1)*h*0.4;
+      i?gx.lineTo(x,y):gx.moveTo(x,y);
+    }
+    gx.stroke();
+  } else {
+    gx.fillStyle='rgba(214,234,223,.45)'; gx.font='500 15px "Bricolage Grotesque", system-ui, sans-serif';
+    gx.textAlign='center'; gx.fillText('Your recording appears here', w/2, mid+5);
+  }
+
+  // output oscilloscope along the bottom while playing
+  if(analyser&&playing){
+    analyser.getByteTimeDomainData(vizBuf);
+    gx.beginPath(); gx.strokeStyle='rgba(127,196,162,.45)'; gx.lineWidth=1;
+    const base=h-46;
+    for(let i=0;i<vizBuf.length;i++){
+      const x=w*i/(vizBuf.length-1), y=base+(vizBuf[i]/128-1)*14;
+      i?gx.lineTo(x,y):gx.moveTo(x,y);
+    }
+    gx.stroke();
+  }
+}
+draw();
+
+// ── EXAMPLES ──
+function makeGlassBuffer(ctx, fundamentalHz, partials, durationSec){
+  const SR=ctx.sampleRate;
+  const len=Math.floor(SR*durationSec);
+  const buf=ctx.createBuffer(1,len,SR);
+  const ch=buf.getChannelData(0);
+  partials.forEach(([ratio,amp,decay])=>{
+    const freq=fundamentalHz*ratio;
+    for(let i=0;i<len;i++){
+      ch[i]+=amp*Math.sin(2*Math.PI*freq*i/SR)*Math.exp(-decay*i/SR);
+    }
+  });
+  let peak=0; for(let i=0;i<len;i++) peak=Math.max(peak,Math.abs(ch[i]));
+  if(peak>0) for(let i=0;i<len;i++) ch[i]/=peak*1.1;
+  return buf;
+}
+
+const EXAMPLES=[
+  {
+    name:'Body tap', desc:'Wide resonance, warm low tone', tint:'#3F7D64',
+    params:{gs:120,dn:6,ps:2,pj:15,pp:40,lfo:8,rv:50,vol:85},
+    flags:{scale:true,lfo:true,pan:true,fifth:true,sweep:true,freeze:false},
+    scale:'pentatonic',
+    glass:{f:480, partials:[[1,.9,3],[2.76,.35,6],[5.4,.18,12],[8.1,.08,18]],dur:1.8}
+  },
+  {
+    name:'Neck ping', desc:'Sharp attack, crisp high tone', tint:'#4F86A6',
+    params:{gs:30,dn:16,ps:8,pj:38,pp:25,lfo:14,rv:30,vol:85},
+    flags:{scale:true,lfo:true,pan:true,fifth:false,sweep:false,freeze:false},
+    scale:'minor',
+    glass:{f:1240, partials:[[1,.95,8],[2.1,.3,14],[3.7,.12,22],[6.2,.05,30]],dur:1.2}
+  },
+  {
+    name:'Edge scrape', desc:'Noisy texture, dense cloud', tint:'#A8641F',
+    params:{gs:22,dn:22,ps:12,pj:55,pp:50,lfo:18,rv:20,vol:78},
+    flags:{scale:false,lfo:true,pan:true,fifth:false,sweep:true,freeze:false},
+    scale:'chromatic',
+    glass:{f:820, partials:[[1,.6,5],[1.41,.5,7],[2.3,.4,9],[3.1,.35,12],[4.7,.25,16],[7.2,.15,22]],dur:2.0}
+  },
+  {
+    name:'Drift cloud', desc:'Slow ambient, deep reverb', tint:'#7A6AA8',
+    params:{gs:220,dn:4,ps:18,pj:65,pp:55,lfo:4,rv:72,vol:72},
+    flags:{scale:true,lfo:true,pan:true,fifth:true,sweep:true,freeze:false},
+    scale:'fifths',
+    glass:{f:620, partials:[[1,.85,2],[1.86,.4,4],[3.4,.2,7],[5.8,.1,11]],dur:2.2}
+  },
+];
+
+function applyExample(ex){
+  const setSlider=(id,val,fmt)=>{
+    const el=document.getElementById(id);
+    el.value=val; paintFill(el);
+    document.getElementById(id.replace('s','v')).textContent=fmt;
+  };
+  setSlider('sGs',ex.params.gs,ex.params.gs+'ms');
+  setSlider('sDn',ex.params.dn,ex.params.dn+'/s');
+  setSlider('sPs',ex.params.ps,ex.params.ps+'st');
+  setSlider('sPj',ex.params.pj,ex.params.pj+'%');
+  setSlider('sPp',ex.params.pp,ex.params.pp+'%');
+  setSlider('sLfo',ex.params.lfo,(ex.params.lfo/10).toFixed(1)+'s');
+  setSlider('sRv',ex.params.rv,ex.params.rv+'%');
+  setSlider('sVol',ex.params.vol,ex.params.vol+'%');
+
+  Object.entries(ex.flags).forEach(([k,v])=>{ musicFlags[k]=v; setFlagUI(k); });
+
+  currentScale=ex.scale;
+  document.querySelectorAll('.sc').forEach(b=>{
+    const on=b.dataset.s===ex.scale;
+    b.classList.toggle('active',on); b.setAttribute('aria-pressed',on);
+  });
+}
+
+async function loadExample(ex, cardEl){
+  await initAudio();
+  if(actx.state==='suspended') await actx.resume();
+  applyExample(ex);
+  setBuffer(makeGlassBuffer(actx, ex.glass.f, ex.glass.partials, ex.glass.dur));
+
+  if(wet&&dry){wet.gain.value=ex.params.rv/100; dry.gain.value=1-ex.params.rv/100;}
+  if(masterGain) masterGain.gain.value=ex.params.vol/100;
+  lfoRate=1/(ex.params.lfo/10);
+
+  bPlay.disabled=false; bStop.disabled=false;
+
+  document.querySelectorAll('.ex-card').forEach(c=>{c.classList.remove('ex-active');c.setAttribute('aria-pressed','false');});
+  cardEl.classList.add('ex-active'); cardEl.setAttribute('aria-pressed','true');
+
+  // auto-play
+  stopGrains(); playing=true;
+  bPlay.classList.add('on'); bPlay.textContent='Playing';
+  startGrains();
+  st.className='status ok';
+  st.textContent=ex.name+' is playing: '+ex.desc.toLowerCase()+'. Flip the switches or move the sliders.';
+}
+
+// Bottle silhouette for each example
+const bottleSVG=tint=>`<svg viewBox="0 0 22 40" aria-hidden="true"><path d="M8 1h6v8c0 2 6 5 6 11v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V20c0-6 6-9 6-11z" fill="${tint}" fill-opacity=".22" stroke="${tint}" stroke-width="1.5"/><path d="M5 24h12" stroke="${tint}" stroke-opacity=".5"/></svg>`;
+
+const grid=document.getElementById('examples-grid');
+EXAMPLES.forEach(ex=>{
+  const card=document.createElement('button');
+  card.type='button';
+  card.className='bottle-btn ex-card';
+  card.setAttribute('aria-pressed','false');
+  card.innerHTML=bottleSVG(ex.tint)+`<b>${ex.name}</b><span>${ex.desc}</span>`;
+  card.addEventListener('click',()=>loadExample(ex,card));
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
