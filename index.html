@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eddie JM J — apps</title>
-<meta name="description" content="Small apps by Eddie JM J (EddJMJ): a glass bottle granular synth for the browser, and Windows tools for notes, raids and the desktop.">
+<title>Jaemin Jung (Eddie JM J): sound installation, digital art and small apps</title>
+<meta name="description" content="Jaemin Jung (Eddie JM J), media artist. The Matter of Noise paper, the Hope Over Fear portfolio, a glass bottle granular synth and small Windows apps.">
+<link rel="canonical" href="https://eddjmj.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eddjmj.github.io/">
+<meta property="og:title" content="Jaemin Jung (Eddie JM J)">
+<meta property="og:description" content="Sound installation, digital art and small tools. Paper, portfolio and apps.">
+<meta property="og:image" content="https://eddjmj.github.io/papers/matter-of-noise-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Jaemin Jung","alternateName":"Eddie JM J","url":"https://eddjmj.github.io/","jobTitle":"Media artist","alumniOf":{"@type":"CollegeOrUniversity","name":"Alberta University of the Arts"},"sameAs":["https://github.com/EddJMJ"]}
+</script>
 <meta name="theme-color" content="#2E8B57">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +37,9 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--wall);color:var(--ink);font:16px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
+  html{scroll-behavior:smooth}
+  [id$="-h"]{scroll-margin-top:24px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
 
   /* ── Hero: a wall with a window ── */
@@ -35,10 +49,14 @@
   h1{font-family:var(--display);font-weight:800;letter-spacing:-.035em;font-size:clamp(56px,11vw,140px);line-height:.86}
   .roles{margin-top:clamp(18px,3vw,28px);font-size:24px;font-weight:500;line-height:1.3;max-width:22ch}
   .gh{
-    display:inline-block;margin-top:24px;padding:10px 18px;border-radius:999px;
+    display:inline-flex;align-items:center;margin-top:24px;padding:10px 18px;border-radius:999px;
     background:var(--frame);color:var(--ink);font-weight:600;text-decoration:none;
   }
   .gh:hover{background:#fff}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+  .jump a:hover{background:rgba(255,255,255,.14)}
+  .jump .gh{margin-top:0;padding:0 18px;color:var(--ink);box-shadow:none}
 
   .window{position:relative;z-index:1;justify-self:end;width:min(100%,400px);isolation:auto}
   .frame{
@@ -81,7 +99,7 @@
     font-weight:600;text-decoration:none;white-space:nowrap;background:var(--ink);color:#fff;border:2px solid var(--ink);
     transition:background-color .15s,color .15s,border-color .15s;
   }
-  .act:hover{background:var(--wall);border-color:var(--wall)}
+  .act:hover{background:var(--wall-deep);border-color:var(--wall-deep)}
   .act.ghost{background:transparent;color:var(--ink)}
   .act.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
   .act[aria-disabled="true"]{background:transparent;color:var(--ink-2);border-color:var(--rule);pointer-events:none}
@@ -130,12 +148,12 @@
   .folio .lede{font-size:17px;max-width:44ch}
   .folio ol{list-style:none;border-top:2px solid var(--ink)}
   .folio li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
-  .folio li span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .folio li > span{color:var(--ink-2);font-variant-numeric:tabular-nums}
   .folio .acts{display:flex;gap:10px;margin-top:4px}
   .mosaic{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:var(--ink);min-height:320px}
   .mosaic img{display:block;width:100%;height:100%;object-fit:cover}
   .mosaic img:first-child{grid-row:1 / 3}
-  @media (max-width:760px){ .folio{grid-template-columns:minmax(0,1fr)} .mosaic{order:-1;min-height:240px} .folio li{grid-template-columns:minmax(0,1fr) auto} .folio li span:last-child{display:none} }
+  @media (max-width:760px){ .folio{grid-template-columns:minmax(0,1fr)} .mosaic{order:-1;min-height:240px} .folio li{grid-template-columns:minmax(0,1fr) auto} .folio li > span:last-child{display:none} }
 
   footer{background:var(--wall-deep);color:#fff;font-size:15px;padding:22px 0 34px;border-top:6px solid #26774B}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
@@ -146,8 +164,10 @@
   <div class="wrap">
     <div class="hello">
       <h1>Eddie<br>JM J</h1>
-      <p class="roles">Media fine artist, game graphic designer, 3D and 2D designer.</p>
-      <a class="gh" href="https://github.com/EddJMJ">github.com/EddJMJ</a>
+      <p class="roles">Jaemin Jung. I make sound installations, digital art and small tools.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#paper-h">Paper</a><a href="#folio-h">Portfolio</a><a href="#web-h">Apps</a><a class="gh" href="https://github.com/EddJMJ">GitHub</a>
+      </nav>
     </div>
     <div class="window" aria-hidden="true">
       <div class="frame">
@@ -161,23 +181,6 @@
 </header>
 
 <main class="wrap">
-  <section class="shelf" aria-labelledby="web-h">
-    <h2 id="web-h">In your browser</h2>
-    <p class="how">Small tools I made for my own desk and my own noise. These open right away; allow the microphone when asked.</p>
-    <ul class="apps" id="web"></ul>
-  </section>
-
-  <section class="shelf" aria-labelledby="win-h">
-    <h2 id="win-h">Windows</h2>
-    <p class="how">Download the zip, unzip it anywhere, then run the app inside. Nothing to install.</p>
-    <ul class="apps" id="win"></ul>
-  <p class="smartscreen">
-    처음 실행하면 Windows SmartScreen 창이 뜰 수 있습니다. 서명되지 않은 앱이라서 그렇습니다. <strong>추가 정보 → 실행</strong>을 누르세요.<br>
-    Windows may show a SmartScreen warning because these apps aren't signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>.
-  </p>
-  </section>
-
-
   <section class="paper" aria-labelledby="paper-h">
     <figure><img src="papers/matter-of-noise-cover.jpg" alt="A cassette player on a white plinth in a dark room, lit by a single spotlight." width="1000" height="838" loading="lazy"></figure>
     <div class="body">
@@ -198,11 +201,11 @@
       <h2 id="folio-h">Hope Over Fear</h2>
       <p class="lede">Installation, photography, digital painting and object design, about the fragility of memory and the pull between hope and fear.</p>
       <ol>
-        <li>기억 · Memory<span>Installation</span><span>2024</span></li>
-        <li>Fog Series<span>Photography</span><span>2023</span></li>
-        <li>Hope Over Fear<span>Digital painting</span><span>2024</span></li>
-        <li>TTX · The Snake Tarot<span>Object design</span><span>2023</span></li>
-        <li>Constructed Realities<span>Photography</span><span>2023</span></li>
+        <li><div><span lang="ko">기억</span> · Memory</div><span>Installation</span><span>2024</span></li>
+        <li><div>Fog Series</div><span>Photography</span><span>2023</span></li>
+        <li><div>Hope Over Fear</div><span>Digital painting</span><span>2024</span></li>
+        <li><div>TTX · The Snake Tarot</div><span>Object design</span><span>2023</span></li>
+        <li><div>Constructed Realities</div><span>Photography</span><span>2023</span></li>
       </ol>
       <div class="acts"><a class="act" href="portfolio/">Open portfolio</a></div>
     </div>
@@ -211,6 +214,21 @@
       <img src="portfolio/pf-memory.jpg" alt="" loading="lazy">
       <img src="portfolio/pf-fog.jpg" alt="" loading="lazy">
     </div>
+  </section>
+  <section class="shelf" aria-labelledby="web-h">
+    <h2 id="web-h">Apps · in your browser</h2>
+    <p class="how">Small tools I made for my own desk and my own noise. These open right away; allow the microphone when asked.</p>
+    <ul class="apps" id="web"></ul>
+  </section>
+
+  <section class="shelf" aria-labelledby="win-h">
+    <h2 id="win-h">Apps · Windows</h2>
+    <p class="how">Download the zip, unzip it anywhere, then run the app inside. Nothing to install.</p>
+    <ul class="apps" id="win"></ul>
+  <p class="smartscreen">
+    <span lang="ko">처음 실행하면 Windows SmartScreen 창이 뜰 수 있습니다. 서명되지 않은 앱이라서 그렇습니다. <strong>추가 정보 → 실행</strong>을 누르세요.</span><br>
+    Windows may show a SmartScreen warning because these apps aren't signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>.
+  </p>
   </section>
 </main>
 
@@ -291,7 +309,7 @@
     glyph.style.setProperty("--tint", a.tint);
     glyph.innerHTML = ICONS[a.icon];
     li.querySelector("h3").textContent = a.name;
-    li.querySelector(".ko").textContent = a.ko;
+    li.querySelector(".ko").textContent = a.ko; li.querySelector(".ko").lang = "ko";
     li.querySelector(".en").textContent = a.desc;
     const meta = li.querySelector(".meta");
     for (const m of a.meta) { const s = document.createElement("span"); s.textContent = m; meta.appendChild(s); }
