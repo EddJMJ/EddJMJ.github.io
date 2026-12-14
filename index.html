@@ -16,358 +16,109 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jaemin Jung","alternateName":"Eddie JM J","url":"https://eddjmj.github.io/","jobTitle":"Media artist","alumniOf":{"@type":"CollegeOrUniversity","name":"Alberta University of the Arts"},"sameAs":["https://github.com/EddJMJ"]}
 </script>
-<meta name="theme-color" content="#2E8B57">
+<meta name="theme-color" content="#03070A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="papers/matter-of-noise-cover.jpg" fetchpriority="high">
+<link rel="prefetch" href="portfolio/">
+<link rel="stylesheet" href="assets/dark-room.css">
 <style>
-  :root{
-    --wall:#2E8B57;        /* the room */
-    --wall-deep:#1F6B42;   /* baseboard / footer */
-    --frame:#F3F6F1;       /* window frame */
-    --sky-top:#BFE1F3; --sky-low:#F4EFD9;
-    --paper:#EEF6F1;       /* panels on the wall */
-    --ink:#0E281C;
-    --ink-2:#3F5A4C;       /* secondary on paper, AA */
-    --rule:#C3D8CB;
-    --sun:#F6C453;         /* focus + sunlight */
-    --display:"Syne",ui-sans-serif,system-ui,sans-serif;
-    --text:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--wall);color:var(--ink);font:16px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit}
-  html{scroll-behavior:smooth}
-  [id$="-h"]{scroll-margin-top:24px}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-
-  /* ── Hero: a wall with a window ── */
-  .hero{position:relative;padding:clamp(40px,8vw,96px) 0 clamp(40px,7vw,88px)}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
-  .hello{position:relative;z-index:2;color:#fff}
-  h1{font-family:var(--display);font-weight:800;letter-spacing:-.035em;font-size:clamp(56px,11vw,140px);line-height:.86}
-  .roles{margin-top:clamp(18px,3vw,28px);font-size:24px;font-weight:500;line-height:1.3;max-width:22ch}
-  .gh{
-    display:inline-flex;align-items:center;margin-top:24px;padding:10px 18px;border-radius:999px;
-    background:var(--frame);color:var(--ink);font-weight:600;text-decoration:none;
-  }
-  .gh:hover{background:#fff}
-  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-  .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
-  .jump a:hover{background:rgba(255,255,255,.14)}
-  .jump .gh{margin-top:0;padding:0 18px;color:var(--ink);box-shadow:none}
-
-  .window{position:relative;z-index:1;justify-self:end;width:min(100%,400px);isolation:auto}
-  .frame{
-    position:relative;aspect-ratio:4/5;padding:14px;border-radius:10px;background:var(--frame);
-    box-shadow:0 2px 0 rgba(0,0,0,.08),0 30px 60px -30px rgba(0,30,15,.55);
-    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;
-  }
-  .pane{border-radius:3px;background:linear-gradient(180deg,var(--sky-top),var(--sky-low) 92%);box-shadow:inset 0 0 0 1px rgba(0,40,20,.08)}
-  .glass{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);pointer-events:none;border-radius:3px;image-rendering:pixelated}
-  .sill{height:16px;margin:0 -16px;border-radius:4px;background:var(--frame);box-shadow:0 8px 16px -8px rgba(0,30,15,.5)}
-  /* sunlight falling from the window down into the room */
-  .beam{
-    position:absolute;z-index:-1;pointer-events:none;top:calc(100% - 8px);left:-80%;width:180%;height:min(90vh,760px);
-    background:linear-gradient(180deg,rgba(255,240,190,.30),rgba(255,240,190,.10) 55%,rgba(255,240,190,0));
-    clip-path:polygon(44.4% 0,100% 0,62% 100%,0 100%);
-  }
-  @media (max-width:760px){
-    .hero .wrap{grid-template-columns:minmax(0,1fr)}
-    .window{order:-1;justify-self:start;width:min(58%,220px);margin-left:16px}
-    .beam{display:none}
-  }
-
-  /* ── Panels on the wall ── */
-  main{position:relative;z-index:1;padding-bottom:clamp(48px,8vw,96px);display:grid;gap:clamp(20px,3vw,28px)}
-  .shelf{background:var(--paper);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -28px rgba(0,30,15,.6)}
-  .shelf h2{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.01em}
-  .shelf .how{color:var(--ink-2);margin-top:2px;max-width:60ch}
-  .apps{list-style:none;margin-top:16px;border-top:2px solid var(--ink)}
-  .app{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
-  .app:last-child{border-bottom:0;padding-bottom:4px}
-  .glyph{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--tint);color:#fff}
-  .glyph svg{width:34px;height:34px}
-  .app h3{font-size:19px;font-weight:600;line-height:1.25}
-  .app p{color:var(--ink-2);margin-top:2px;max-width:62ch}
-  .app .ko{display:block;color:var(--ink);font-size:15px}
-  .meta{margin-top:6px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-  .meta span + span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--rule);margin:0 10px;vertical-align:middle}
-  .act{
-    display:inline-flex;align-items:center;justify-content:center;min-width:118px;padding:11px 20px;border-radius:999px;
-    font-weight:600;text-decoration:none;white-space:nowrap;background:var(--ink);color:#fff;border:2px solid var(--ink);
-    transition:background-color .15s,color .15s,border-color .15s;
-  }
-  .act:hover{background:var(--wall-deep);border-color:var(--wall-deep)}
-  .act.ghost{background:transparent;color:var(--ink)}
-  .act.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .act[aria-disabled="true"]{background:transparent;color:var(--ink-2);border-color:var(--rule);pointer-events:none}
-  a:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-  @media (max-width:640px){
-    .app{grid-template-columns:52px minmax(0,1fr);gap:14px 16px;align-items:start}
-    .glyph{width:52px;height:52px;border-radius:13px}
-    .glyph svg{width:28px;height:28px}
-    .act{grid-column:2;justify-self:start}
-  }
-  /* screenshots under an app */
-  .shots{grid-column:2 / -1;display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
-  .shots a{flex:none;display:block;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule),0 6px 14px -10px rgba(0,30,15,.5)}
-  .shots img{display:block;height:150px;width:auto}
-  .shots a:hover{box-shadow:0 0 0 2px var(--ink),0 6px 14px -10px rgba(0,30,15,.5)}
-  @media (max-width:640px){ .shots{grid-column:1 / -1} .shots img{height:120px} }
-
-  .smartscreen{margin-top:20px;padding:14px 16px;border-radius:12px;background:#fff;font-size:15px;color:var(--ink-2);max-width:72ch}
-  .smartscreen strong{color:var(--ink)}
-
-  /* ── Writing: grad paper (a dark room, like the installation) ── */
-  .paper{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:20px;overflow:hidden;
-    background:#0C1A14;color:#E9F1EC;box-shadow:0 18px 40px -28px rgba(0,30,15,.6);
-  }
-  .paper figure{background:#05090A;display:flex;align-items:center}
-  .paper img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1192/999}
-  .paper .body{padding:clamp(22px,3.4vw,40px);display:flex;flex-direction:column;gap:14px}
-  .paper .kind{font-size:15px;color:#A9C4B5}
-  .paper h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1;letter-spacing:-.02em;color:#fff}
-  .paper .subtitle{font-size:17px;color:#D3E3DA;max-width:40ch}
-  .paper .abstract{font-size:16px;line-height:1.6;color:#C9DBD1;border-left:3px solid var(--sun);padding-left:14px;max-width:56ch}
-  .paper .cite{font-size:14px;color:#A9C4B5;line-height:1.5}
-  .paper .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-  .paper .act{background:#fff;color:var(--ink);border-color:#fff}
-  .paper .act:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-  .paper .act.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
-  .paper .act.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
-  @media (max-width:760px){ .paper{grid-template-columns:minmax(0,1fr)} }
-
-  /* ── Portfolio card ── */
-  .folio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--paper);box-shadow:0 18px 40px -28px rgba(0,30,15,.6)}
-  .folio .body{padding:clamp(22px,3.4vw,40px);display:flex;flex-direction:column;gap:14px}
-  .folio .kind{font-size:15px;color:var(--ink-2)}
-  .folio h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1;letter-spacing:-.02em}
-  .folio .lede{font-size:17px;max-width:44ch}
-  .folio ol{list-style:none;border-top:2px solid var(--ink)}
-  .folio li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
-  .folio li > span{color:var(--ink-2);font-variant-numeric:tabular-nums}
-  .folio .acts{display:flex;gap:10px;margin-top:4px}
-  .mosaic{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:var(--ink);min-height:320px}
-  .mosaic img{display:block;width:100%;height:100%;object-fit:cover}
-  .mosaic img:first-child{grid-row:1 / 3}
-  @media (max-width:760px){ .folio{grid-template-columns:minmax(0,1fr)} .mosaic{order:-1;min-height:240px} .folio li{grid-template-columns:minmax(0,1fr) auto} .folio li > span:last-child{display:none} }
-
-  footer{background:var(--wall-deep);color:#fff;font-size:15px;padding:22px 0 34px;border-top:6px solid #26774B}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* Hallmark · page: / (landing) · imports assets/dark-room.css (stamp, tokens and critique live there) · hero: a screen of static, one choice; hovering it clears the static to the installation photo */
+/* Hallmark · dropped the long home page (#folio-h, #paper-h, #web-h, #win, the home link to papers/The-Matter-of-Noise-Jaemin-Jung.pdf) · at the user's request the landing holds one choice and the work, synth, paper and tools moved to /portfolio/ */
+/* Hallmark · dropped #folio-h, papers/The-Matter-of-Noise-Jaemin-Jung.pdf · both now live on /portfolio/ (the works index and the paper section) */
+.landing{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:clip;background:var(--bg)}
+.landing .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;opacity:.3;transition:opacity .45s ease-out}
+.landing .tv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.55;transition:opacity .45s ease-out}
+.landing .lines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,color-mix(in srgb,var(--bg) 55%,transparent) 2px 4px)}
+.landing::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 40%,transparent 75%)}
+.landing:has(.choice:hover,.choice:focus-visible) .photo{opacity:1}
+.landing:has(.choice:hover,.choice:focus-visible) .tv{opacity:.08}
+.landing>*:not(.photo):not(.tv):not(.lines){position:relative;z-index:2;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;height:72px}
+.top a{text-decoration:none;font-size:15px}
+.top .gh{color:var(--ink-2)}
+.top .gh:hover{color:var(--ink)}
+.center{align-self:center;padding-block:var(--s7)}
+.center h1{font-size:clamp(42px,6vw,84px);max-width:15ch}
+.center .sub{margin-top:var(--s5);max-width:34ch;color:var(--ink-2);font-size:19px}
+.choice{display:inline-flex;align-items:baseline;gap:var(--s5);margin-top:var(--s7);padding:var(--s4) 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:border-color .2s}
+.choice b{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,72px);line-height:1}
+.choice span{color:var(--ink-2);font-size:15px}
+.choice:hover,.choice:focus-visible{border-color:var(--light)}
+.choice:hover b,.choice:focus-visible b{color:var(--light)}
+.choice:active b{transform:translateY(1px)}
+.choice:focus-visible{outline:2px solid var(--light);outline-offset:8px}
+.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s4);padding-bottom:var(--s6);font-size:14px;color:var(--ink-2)}
+@media (max-width:760px){
+  .landing::after{background:linear-gradient(0deg,var(--bg) 20%,color-mix(in srgb,var(--bg) 60%,transparent) 65%,transparent)}
+  .choice{flex-direction:column;gap:var(--s2)}
+}
+@media (prefers-reduced-motion:reduce){
+  .landing .photo,.landing .tv,.choice{transition:none}
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <div class="hello">
-      <h1>Eddie<br>JM J</h1>
-      <p class="roles">Jaemin Jung. I make sound installations, digital art and small tools.</p>
-      <nav class="jump" aria-label="On this page">
-        <a href="#paper-h">Paper</a><a href="#folio-h">Portfolio</a><a href="#web-h">Apps</a><a class="gh" href="https://github.com/EddJMJ">GitHub</a>
-      </nav>
-    </div>
-    <div class="window" aria-hidden="true">
-      <div class="frame">
-        <div class="pane"></div><div class="pane"></div><div class="pane"></div><div class="pane"></div>
-        <canvas id="static" class="glass"></canvas>
-      </div>
-      <div class="sill"></div>
-      <div class="beam"></div>
-    </div>
+<main class="landing">
+  <img class="photo" src="papers/matter-of-noise-cover.jpg" alt="A cassette player on a white plinth in a dark room, lit by a single spotlight." width="1000" height="838" fetchpriority="high">
+  <canvas id="static" class="tv" aria-hidden="true"></canvas>
+  <div class="lines" aria-hidden="true"></div>
+
+  <nav class="wrap top" aria-label="Main">
+    <a href="./">Jaemin Jung</a>
+    <a class="gh" href="https://github.com/EddJMJ">GitHub</a>
+  </nav>
+
+  <div class="wrap center">
+    <h1>Art made from the noise machines make</h1>
+    <p class="sub">Installations, photographs and small tools built from hiss, static and failure.</p>
+    <a class="choice" href="portfolio/" data-channel><b>Portfolio</b><span>Works, synth, paper and tools</span></a>
   </div>
-</header>
 
-<main class="wrap">
-  <section class="paper" aria-labelledby="paper-h">
-    <figure><img src="papers/matter-of-noise-cover.jpg" alt="A cassette player on a white plinth in a dark room, lit by a single spotlight." width="1000" height="838" loading="lazy"></figure>
-    <div class="body">
-      <p class="kind">Graduating paper · March 2026</p>
-      <h2 id="paper-h">The Matter of Noise</h2>
-      <p class="subtitle">Constructing immersive experience through analog and digital noise in contemporary art.</p>
-      <p class="abstract">Noise is usually treated as something unwanted. In sound art, it appears exactly when systems fail, distort or exceed their purpose, and it carries something a clean signal cannot. The paper follows two bodies of work, a disassembled cassette player and digitally distorted sound, and what each one does to the people standing in the room.</p>
-      <p class="cite">Jaemin Jung · Alberta University of the Arts<br>MADT 451: Advanced Practice in Media Arts · 15 pages</p>
-      <div class="acts">
-        <a class="act" href="papers/The-Matter-of-Noise-Jaemin-Jung.pdf" target="_blank" rel="noopener">Read the paper</a>
-        <a class="act ghost" href="papers/The-Matter-of-Noise-Jaemin-Jung.pdf" download>Download PDF</a>
-      </div>
-    </div>
-  </section>
-  <section class="folio" aria-labelledby="folio-h">
-    <div class="body">
-      <p class="kind">Portfolio · 2023–2024</p>
-      <h2 id="folio-h">Hope Over Fear</h2>
-      <p class="lede">Installation, photography, digital painting and object design, about the fragility of memory and the pull between hope and fear.</p>
-      <ol>
-        <li><div><span lang="ko">기억</span> · Memory</div><span>Installation</span><span>2024</span></li>
-        <li><div>Fog Series</div><span>Photography</span><span>2023</span></li>
-        <li><div>Hope Over Fear</div><span>Digital painting</span><span>2024</span></li>
-        <li><div>TTX · The Snake Tarot</div><span>Object design</span><span>2023</span></li>
-        <li><div>Constructed Realities</div><span>Photography</span><span>2023</span></li>
-      </ol>
-      <div class="acts"><a class="act" href="portfolio/">Open portfolio</a></div>
-    </div>
-    <div class="mosaic" aria-hidden="true">
-      <img src="portfolio/pf-hope.jpg" alt="" loading="lazy">
-      <img src="portfolio/pf-memory.jpg" alt="" loading="lazy">
-      <img src="portfolio/pf-fog.jpg" alt="" loading="lazy">
-    </div>
-  </section>
-  <section class="shelf" aria-labelledby="web-h">
-    <h2 id="web-h">Apps · in your browser</h2>
-    <p class="how">Small tools I made for my own desk and my own noise. These open right away; allow the microphone when asked.</p>
-    <ul class="apps" id="web"></ul>
-  </section>
-
-  <section class="shelf" aria-labelledby="win-h">
-    <h2 id="win-h">Apps · Windows</h2>
-    <p class="how">Download the zip, unzip it anywhere, then run the app inside. Nothing to install.</p>
-    <ul class="apps" id="win"></ul>
-  <p class="smartscreen">
-    <span lang="ko">처음 실행하면 Windows SmartScreen 창이 뜰 수 있습니다. 서명되지 않은 앱이라서 그렇습니다. <strong>추가 정보 → 실행</strong>을 누르세요.</span><br>
-    Windows may show a SmartScreen warning because these apps aren't signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>.
-  </p>
-  </section>
+  <footer class="wrap bottom" style="background:none;padding-top:0">
+    <span>Graduating paper, Alberta University of the Arts, 2026</span>
+    <a href="https://github.com/EddJMJ/EddJMJ.github.io">Source for this page</a>
+  </footer>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Eddie JM J · Edmonton</span>
-    <a href="https://github.com/EddJMJ/EddJMJ.github.io">Source for this page</a>
-  </div>
-</footer>
-
 <script>
-  // ── App list: edit here. "url" empty = not available yet. ──
-  const ICONS = {
-    bottle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v5c0 1.5 4 3 4 7v6.5A1.5 1.5 0 0 1 16.5 22h-9A1.5 1.5 0 0 1 6 20.5V14c0-4 4-5.5 4-7z"/><circle cx="10" cy="15" r=".9" fill="currentColor"/><circle cx="14" cy="13" r="1.3" fill="currentColor"/><circle cx="13" cy="18" r=".7" fill="currentColor"/></svg>',
-    raid:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8.5l1.5 1.5L12 7.5M8 14.5l1.5 1.5 2.5-2.5M14.5 9h2M14.5 15h2"/></svg>',
-    notes:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M8 15c1.5-3 2.5 1 4-1.5s2.5 1 4-1"/><path d="M8 8h5"/></svg>',
-    clock:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8"/><circle cx="12" cy="11" r="4"/><path d="M12 9v2l1.5 1"/></svg>'
-  };
-
-  const APPS = [
-    {
-      group: "web", icon: "bottle", tint: "#2F6E55",
-      name: "Glass Bottle Granular Synth",
-      ko: "유리병 소리를 녹음해 그레인 구름으로 연주하는 신스",
-      desc: "Record a glass bottle, then play it back as a cloud of tiny, tuned grains.",
-      meta: ["Web app", "Mic optional"],
-      shots: [
-        ["shots/synth-edge-scrape.jpg", "The synth playing the Edge scrape example: grains scattered over the recording's waveform, with the feature switches and scale buttons beside it"]
-      ],
-      url: "glass-synth/", label: "Open synth"
-    },
-    {
-      group: "win", icon: "notes", tint: "#5B48B8",
-      name: "Scribble Notes",
-      ko: "그림도 그릴 수 있는 메모장",
-      desc: "Notes you can type and draw on. Use one as a window, a sticky note or a panel docked to the screen edge.",
-      meta: ["v1.0.0", "Windows x64", "151 MB"],
-      shots: [
-        ["shots/notes-on-desktop.jpg", "A sticky note open on a night-city desktop wallpaper"],
-        ["shots/notes-window-tools.png", "Window mode with the drawing tools: pen, highlighter, eraser, colours and brush size"],
-        ["shots/notes-sticky.png", "Sticky note mode"],
-        ["shots/notes-pinned.png", "Sticky note pinned on top"]
-      ],
-      url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/scribble-notes-v1.0.0", label: "Download"
-    },
-    {
-      group: "win", icon: "clock", tint: "#17808E",
-      name: "Desktop Clock",
-      ko: "배경화면 위 투명 시계 위젯",
-      desc: "A see-through clock that sits on your wallpaper. Drag to move, right-click for options. Run DesktopClock.vbs.",
-      meta: ["v1.0", "Windows 10/11", "9 KB"],
-      shots: [
-        ["shots/clock-widget.png", "The clock showing 5:32:37 PM and Saturday, December 5, 2026 over a background image"]
-      ],
-      url: "downloads/DesktopClock.zip", label: "Download"
-    },
-    {
-      group: "win", icon: "raid", tint: "#A86A12",
-      name: "Raid Tracker",
-      ko: "로스트아크 주간 레이드 트래커",
-      desc: "Keep track of your Lost Ark weekly raids across characters.",
-      meta: ["v1.0.0", "Windows x64", "103 MB"],
-      shots: [
-        ["shots/raid-tracker-example.jpg", "Raid Tracker with six example characters, their weekly raids checked off and gold totals at the top"]
-      ],
-      url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/raid-tracker-v1.0.0", label: "Download"
-    }
-  ];
-
-  for (const a of APPS) {
-    const li = document.createElement("li");
-    li.className = "app";
-    li.innerHTML = `
-      <div class="glyph" aria-hidden="true"></div>
-      <div><h3></h3><p><span class="ko"></span><span class="en"></span></p><div class="meta"></div></div>
-      <a class="act"></a>`;
-    const glyph = li.querySelector(".glyph");
-    glyph.style.setProperty("--tint", a.tint);
-    glyph.innerHTML = ICONS[a.icon];
-    li.querySelector("h3").textContent = a.name;
-    li.querySelector(".ko").textContent = a.ko; li.querySelector(".ko").lang = "ko";
-    li.querySelector(".en").textContent = a.desc;
-    const meta = li.querySelector(".meta");
-    for (const m of a.meta) { const s = document.createElement("span"); s.textContent = m; meta.appendChild(s); }
-    const btn = li.querySelector(".act");
-    if (a.url) {
-      btn.href = a.url; btn.textContent = a.label;
-      if (a.group === "win") btn.classList.add("ghost");
-      btn.setAttribute("aria-label", a.label + " " + a.name);
-    } else { btn.textContent = "Coming soon"; btn.setAttribute("aria-disabled", "true"); }
-    if (a.shots) {
-      const strip = document.createElement("div");
-      strip.className = "shots";
-      for (const [src, alt] of a.shots) {
-        const link = document.createElement("a");
-        link.href = src; link.target = "_blank"; link.rel = "noopener";
-        const img = document.createElement("img");
-        img.src = src; img.alt = alt; img.loading = "lazy";
-        link.appendChild(img); strip.appendChild(link);
-      }
-      li.appendChild(strip);
-    }
-    document.getElementById(a.group).appendChild(li);
-  }
-
-  // ── Hero: static settles once, leaving a faint grain ──
+  // ── Landing: a live screen of static; it thins while the choice is hovered (CSS) ──
   (function () {
     const cv = document.getElementById("static");
     const ctx = cv.getContext("2d");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const CELL = 3;
-    let w, h, img;
+    let w, h, img, last = 0;
     function size() {
       w = Math.ceil(cv.offsetWidth / CELL); h = Math.ceil(cv.offsetHeight / CELL);
-      cv.width = w; cv.height = h; cv.style.imageRendering = "pixelated";
+      cv.width = w; cv.height = h;
       img = ctx.createImageData(w, h);
     }
-    function paint(density, alpha) {
+    function paint() {
       const d = img.data;
       for (let i = 0; i < d.length; i += 4) {
-        const on = Math.random() < density;
-        const v = Math.random() < 0.5 ? 70 : 255;
+        const v = Math.random() < 0.5 ? 60 : 231;
         d[i] = d[i + 1] = d[i + 2] = v;
-        d[i + 3] = on ? alpha : 0;
+        d[i + 3] = Math.random() < 0.6 ? 255 : 0;
+      }
+      // now and then a torn band rolls through
+      if (Math.random() < 0.08) {
+        const y0 = Math.floor(Math.random() * h), bh = 2 + Math.floor(Math.random() * 8);
+        for (let y = y0; y < Math.min(h, y0 + bh); y++) for (let x = 0; x < w; x++) { const k = (y * w + x) * 4; d[k] = d[k + 1] = d[k + 2] = 231; d[k + 3] = 255; }
       }
       ctx.putImageData(img, 0, 0);
     }
-    size();
-    if (reduce) { paint(0.08, 40); }
-    else {
-      const t0 = performance.now(), DUR = 1300;
+    size(); paint();
+    if (!reduce) {
       (function frame(t) {
-        const k = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
-        paint(0.95 - 0.87 * e, Math.round(230 - 190 * e));
-        if (k < 1) requestAnimationFrame(frame);
-      })(t0);
+        if (t - last > 50 && !document.hidden) { paint(); last = t; }   // about 20 frames a second
+        requestAnimationFrame(frame);
+      })(0);
     }
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); paint(0.08, 40); }, 150); });
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); paint(); }, 150); });
   })();
 </script>
+<script src="assets/channel.js"></script>
 </body>
 </html>

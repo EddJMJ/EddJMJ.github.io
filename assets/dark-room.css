@@ -1,0 +1,111 @@
+/* Hallmark · redesign: full · direction: "Dark Room" (huashu gallery-dark, chosen by the user) · genre editorial · pages: / and /portfolio/ share this system · signature: the cassette installation photo under its spotlight, with the old static settling over it once · hero: Stage (/), Settled (/portfolio/) */
+/* critique: the dark room is where the work lives; the risk is gloom, so the spotlight colour is the only accent, type is large and every photo is the user's own */
+:root{
+  --bg:#03070A;
+  /* section tones: each sampled from the average of that section's own photos, held at 13% lightness so text keeps contrast */
+  --tone-work:#222320;
+  --tone-paper:#25211D;
+  --tone-synth:#1E2422;
+  --tone-apps:#212320;
+  --tone-memory:#222221;
+  --tone-fog:#28241A;
+  --tone-hope:#1E1F24;
+  --tone-tarot:#212121;
+  --tone-constructed:#20261D;
+  --bg-2:#11171B;
+  --bg-3:#18212A;
+  --ink:#E7EDF0;
+  --ink-2:#A3B2BA;
+  --rule:color-mix(in srgb,var(--ink) 14%,transparent);
+  --light:#CFE6F2;
+  --light-ink:#0A0E11;
+  --grain:#E7EDF0;
+  --display:"Nanum Myeongjo",serif;
+  --text:"IBM Plex Sans KR",system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --wrap:1200px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--light);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+h1,h2,.display{font-family:var(--display);font-weight:700;line-height:1.08;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,60px)}
+.lede{margin-top:var(--s5);color:var(--ink-2);max-width:42ch}
+.small{font-size:14px;color:var(--ink-2)}
+[id]{scroll-margin-top:var(--s9)}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:5}
+.nav.solid{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--rule);backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s5);height:72px}
+.nav a{text-decoration:none;font-size:15px;white-space:nowrap}
+.nav-links{display:flex;gap:clamp(var(--s4),3vw,var(--s6));list-style:none}
+.nav-links a{color:var(--ink-2)}
+.nav-links a:hover,.nav-links a.on{color:var(--ink)}
+
+/* actions */
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5);margin-top:var(--s6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);border:1px solid var(--light);border-radius:2px;background:var(--light);color:var(--light-ink);text-decoration:none;font-weight:500;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn[aria-disabled="true"]{background:transparent;color:var(--ink-2);border-color:var(--rule);pointer-events:none}
+.link{color:var(--ink);text-underline-offset:5px;text-decoration-thickness:1px}
+.link:hover{color:var(--light)}
+
+/* sections */
+.band{padding:clamp(var(--s9),12vw,var(--s10)) 0}
+/* toned sections fade in from the tone above, so no edge shows between rooms */
+.toned{background:linear-gradient(var(--from,var(--bg)),var(--tone,var(--bg)) clamp(160px,22vh,260px),var(--tone,var(--bg)))}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(var(--s6),6vw,var(--s9));align-items:start}
+figcaption{margin-top:var(--s3);font-size:14px;color:var(--ink-2)}
+figcaption b{color:var(--ink);font-weight:500}
+
+footer{padding:var(--s7) 0 var(--s8);background:linear-gradient(var(--from,var(--bg)),var(--bg));font-size:15px;color:var(--ink-2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s4)}
+
+/* motion: scroll static and entry glitch, driven by assets/static-glitch.js; absent with reduced motion or no script */
+.scroll-static{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;image-rendering:pixelated;mix-blend-mode:screen;opacity:0}
+.scroll-lines{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 2px,color-mix(in srgb,var(--grain) 9%,transparent) 2px 3px)}
+.motion .glitch-in{animation:glitch-in .55s steps(1,end) both}
+@keyframes glitch-in{
+  0%{opacity:.15;transform:translateX(-10px)}
+  12%{opacity:1;transform:translateX(7px) skewX(-4deg)}
+  24%{opacity:.5;transform:translateX(-4px)}
+  36%{opacity:1;transform:translateX(2px) skewX(2deg)}
+  52%{opacity:.8;transform:none}
+  64%{opacity:1;transform:translateX(-1px)}
+  100%{opacity:1;transform:none}
+}
+
+/* channel change between pages, driven by assets/channel.js */
+.channel{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--bg);overflow:clip}
+.channel canvas{display:block;width:100%;height:100%;image-rendering:pixelated;opacity:.8}
+.channel .roll{position:absolute;left:0;right:0;top:0;height:22vh;background:linear-gradient(transparent,color-mix(in srgb,var(--grain) 40%,transparent),transparent);animation:roll .24s linear infinite}
+@keyframes roll{from{transform:translateY(-25vh)}to{transform:translateY(100vh)}}
+.tuning-out .channel{animation:tune-out .52s steps(5,end) both}
+@keyframes tune-out{0%{opacity:0}35%{opacity:.7}100%{opacity:1}}
+.tuning-out body>:not(.channel){animation:roll-away .52s steps(4,end) both}
+@keyframes roll-away{0%{transform:none}25%{transform:translateY(-4%) skewY(1deg)}50%{transform:translateY(7%)}75%{transform:translateY(-12%) scaleY(.94);opacity:.6}100%{transform:scaleY(.02);opacity:0}}
+.tuning-in .channel{animation:tune-in .62s steps(6,end) both}
+@keyframes tune-in{0%{opacity:1}50%{opacity:.7}100%{opacity:0}}
+.tuning-in body>:not(.channel){animation:roll-in .62s steps(5,end) both}
+@keyframes roll-in{0%{transform:translateY(14%);opacity:0}35%{transform:translateY(-5%);opacity:1}65%{transform:translateY(2%)}100%{transform:none}}
+
+@media (max-width:760px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .nav .wrap{height:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .scroll-static,.scroll-lines{display:none}
+  .glitch-in{animation:none}
+  .channel{display:none}
+}
