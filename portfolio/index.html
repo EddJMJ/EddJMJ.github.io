@@ -2,549 +2,647 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#0E0C08">
+<meta name="theme-color" content="#03070A">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jaemin Jung: portfolio, installation, photography and digital painting</title>
-<meta name="description" content="Selected works by Jaemin Jung, 2023 to 2026: The Matter of Noise, the Glass Bottle Granular Synth, the Memory vinyl installation, Fog Series, Hope Over Fear, The Snake Tarot and Constructed Realities.">
+<meta name="description" content="Selected works by Jaemin Jung, 2023 to 2024: the Memory vinyl installation, Fog Series, Hope Over Fear, The Snake Tarot and Constructed Realities.">
 <link rel="canonical" href="https://eddjmj.github.io/portfolio/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eddjmj.github.io/portfolio/">
 <meta property="og:title" content="Jaemin Jung: selected works">
-<meta property="og:description" content="Installation, sound, photography, digital painting and object design, 2023 to 2026.">
-<meta property="og:image" content="https://eddjmj.github.io/portfolio/img/fog-1.jpg">
+<meta property="og:description" content="Installation, photography, digital painting and object design, 2023 to 2024.">
+<meta property="og:image" content="https://eddjmj.github.io/portfolio/img/hope-over-fear.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/dark-room.css">
 <style>
-/* Fog — sodium amber on road black. Images arrive blurred and come into focus, like a road through fog.
-   Amber = light and links. Brake red = one thing only: sound is playing. */
-:root{
-  --road:#0E0C08; --road-2:#17140D; --road-3:#221D13;
-  --lamp:#D9A441; --text:#EDE3CC; --text-2:#B5A98E; --rule:rgba(237,227,204,.16); --brake:#E0412F;
-  --serif:"Cormorant Garamond","Gowun Batang",serif; --ko:"Gowun Batang",serif;
-  --sans:"Pretendard",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --pad:clamp(20px,4vw,64px);
-  --ease:cubic-bezier(.2,.6,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--road);color:var(--text);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
-::selection{background:var(--lamp);color:var(--road)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
-.serif{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em}
-.ko{font-family:var(--ko)}
-.small{font-size:14px;color:var(--text-2)}
-[id]{scroll-margin-top:72px}
-.skip{position:absolute;left:-9999px}
-.skip:focus{left:16px;top:12px;z-index:50;background:var(--lamp);color:var(--road);padding:8px 14px}
+/* Hallmark, page: /portfolio/, imports ../assets/dark-room.css (stamp, tokens and critique live there) */
+:root{--bottle-body:#3F7D64;--bottle-neck:#4F86A6;--bottle-edge:#A8641F;--bottle-drift:#7A6AA8}
+.label{font-size:14px;color:var(--ink-2)}
+.nav-name span{margin-left:var(--s3);color:var(--ink-2)}
+.hero{padding:var(--s8) 0 var(--s9)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8);align-items:end}
+.hero h1{font-size:clamp(48px,6vw,88px);margin-bottom:var(--s5)}
+.hero .lead{font-size:20px;line-height:1.5;max-width:28ch;margin-bottom:var(--s6);color:var(--ink-2)}
+.hero .facts{display:grid;gap:var(--s1)}
+.tomb{display:grid;gap:var(--s1);padding-top:var(--s4);margin-top:var(--s4);border-top:1px solid var(--rule);max-width:360px;font-size:15px}
+.tomb .who{font-weight:500}
+.tomb .med{color:var(--ink-2)}
+.index{padding:var(--s9) 0;border-top:1px solid var(--rule)}
+.index h2{margin-bottom:var(--s6)}
+.idx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px) 64px;align-items:baseline;gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--rule);text-decoration:none}
+.idx:last-child{border-bottom:1px solid var(--rule)}
+.idx .t{font-size:20px}
+.idx:hover .t{color:var(--light)}
+.idx .y{text-align:right;font-variant-numeric:tabular-nums}
+.work{padding:var(--s9) 0}
+.work-head{margin-bottom:var(--s7)}
+h2 .n,.idx .n{font-family:var(--text);font-weight:400;color:var(--ink-2);font-size:.5em;margin-right:.7em;vertical-align:.3em;font-variant-numeric:tabular-nums}
+.idx .n{font-size:.75em;vertical-align:0}
+.idx.more .t{color:var(--ink-2)}
+/* synth sounds */
+.snds{list-style:none;border-top:1px solid var(--rule)}
+.snd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--s2) var(--s5);align-items:center;padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
+.play{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--bg-2);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background-color .2s}
+.play:hover{border-color:var(--light)}
+.play:active{transform:scale(.96)}
+.play:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.play[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.play svg{width:18px;height:18px}
+.snd .bottle{width:22px;height:40px;color:var(--tint)}
+.snd .bottle path:first-child{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:1.5}
+.snd .bottle path:last-child{stroke:currentColor;stroke-opacity:.5}
+.snd h3{display:flex;align-items:center;gap:var(--s3)}
+.snd.on .play{border-color:var(--light);background:var(--bg-3)}
+.bar i{transition:transform .12s linear}
+.snd h3{font-family:var(--text);font-size:19px;font-weight:500;line-height:1.3}
+.snd p{color:var(--ink-2);font-size:15px}
+.snd time{color:var(--ink-2);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{grid-column:2 / -1;height:3px;background:var(--rule);overflow:clip}
+.bar i{display:block;height:100%;background:var(--light);transform-origin:left;transform:scaleX(0)}
+.work-head h2{font-size:clamp(32px,4vw,52px)}
+.plate{margin-bottom:var(--s5)}
+.plate img{width:100%}
+.plate.tall img{max-height:80vh;object-fit:cover}
+.grid{display:grid;gap:var(--s5);margin-bottom:var(--s5)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid img{width:100%;height:100%;object-fit:cover}
+.r34 img{aspect-ratio:3/4}
+.r23 img{aspect-ratio:2/3}
+.r11 img{aspect-ratio:1}
+.notes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8);margin-top:var(--s7)}
+.notes p+p{margin-top:var(--s4)}
+.notes .body{max-width:60ch}
+.panel{background:color-mix(in srgb,var(--bg) 35%,transparent);border:1px solid var(--rule);padding:var(--s7);display:flex;flex-direction:column;justify-content:center}
+.panel h3{font-family:var(--display);font-weight:700;font-size:32px;line-height:1.2;margin-bottom:var(--s4)}
+.panel p{color:var(--ink-2);max-width:36ch}
+.quote{padding:var(--s9) 0}
+.quote blockquote{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,52px);line-height:1.2;max-width:22ch;margin-bottom:var(--s4)}
+.about,.contact{padding:var(--s9) 0}
+.contact{border-top:1px solid var(--rule)}
+.about .wrap,.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8)}
+.about h2,.contact h2{margin-bottom:var(--s5)}
+.about .lead{font-size:20px;line-height:1.5;margin-bottom:var(--s5);max-width:40ch}
+.about .body{max-width:60ch;color:var(--ink-2)}
+.about .body p+p{margin-top:var(--s4)}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s3) var(--s4)}
+.dl dd{margin:0}
+.disc{margin-top:var(--s7);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+.disc div{padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+.contact p{color:var(--ink-2)}
+.links a{display:flex;justify-content:space-between;align-items:baseline;padding:var(--s4) 0;border-top:1px solid var(--rule);text-decoration:none;font-size:20px}
+.links a:last-child{border-bottom:1px solid var(--rule)}
+.links a:hover{color:var(--light)}
+.links .mail{color:var(--light)}
+footer .wrap{align-items:center}
+/* paper */
+.paper figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.paper blockquote{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--rule);font-size:19px;max-width:44ch}
+.paper .cite{margin-top:var(--s4)}
 
-/* nav */
-nav{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(var(--road) 30%,rgba(14,12,8,0));transition:background .3s}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;gap:20px}
-nav a{text-decoration:none;font-size:15px;color:var(--text-2);transition:color .2s}
-nav a:hover,nav a.on{color:var(--lamp)}
-nav .name{color:var(--text);font-weight:600}
-nav ul{display:flex;gap:clamp(14px,2.2vw,30px);list-style:none}
+/* synth: a tool shown at the same scale as the portfolio */
+.synth .ko{display:block;color:var(--ink);font-size:17px;margin-bottom:var(--s2)}
+.synth .side{align-self:end;display:grid;justify-items:end;gap:var(--s2);text-align:right}
+.synth .side .acts{margin-top:var(--s2)}
+.synth .shot{display:block;margin-top:var(--s7);border:1px solid var(--rule)}
+.synth .shot:hover{border-color:var(--ink)}
+.synth .shot img{width:100%}
 
-/* things arrive out of fog */
-.fz{filter:blur(16px);opacity:.3;transform:scale(1.02);transition:filter 1.6s var(--ease),opacity 1.6s var(--ease),transform 1.6s var(--ease)}
-.fz.in{filter:none;opacity:1;transform:none}
-.no-js .fz{filter:none;opacity:1;transform:none}
+/* apps, rendered by the script below */
+.apps{list-style:none;border-top:1px solid var(--rule)}
+.app{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--s5);align-items:center;padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
+.glyph{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--rule);color:var(--light)}
+.glyph svg{width:26px;height:26px}
+.app h3{font-size:19px;font-weight:500;line-height:1.3}
+.app p{color:var(--ink-2);margin-top:var(--s1);max-width:56ch}
+.app .ko{display:block;color:var(--ink);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-top:var(--s2);font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.shots{grid-column:2 / -1;display:flex;gap:var(--s3);overflow-x:auto;padding:var(--s1) var(--s1) var(--s2);scrollbar-width:thin}
+.shots a{flex:none;display:block;border:1px solid var(--rule)}
+.shots a:hover{border-color:var(--ink)}
+.shots img{display:block;height:140px;width:auto}
+.smartscreen{margin-top:var(--s5);padding:var(--s4) var(--s5);background:color-mix(in srgb,var(--bg) 40%,transparent);border:1px solid var(--rule);font-size:15px;color:var(--ink-2);max-width:72ch}
+.smartscreen strong{color:var(--ink);font-weight:500}
+.apps-block + .apps-block{margin-top:var(--s9)}
+.apps-block h3.group{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2;margin-bottom:var(--s2)}
+.apps-block .how{color:var(--ink-2);margin-bottom:var(--s5);max-width:52ch}
 
-/* hero */
-.hero{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;padding:104px 0 72px}
-.haze{position:absolute;inset:-60px;background:url(img/fog-1.jpg) center/cover;filter:blur(44px) saturate(1.1);opacity:.5;transition:opacity .25s linear}
-.haze::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 0,var(--road) 74%)}
-.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);width:100%;max-width:1400px;padding:0 var(--pad)}
-.stage h1{font-size:clamp(64px,8.4vw,140px);color:var(--lamp);text-align:right;opacity:0;animation:rise 1.8s var(--ease) .2s forwards}
-.stage h1 i{font-style:italic;display:block}
-.stage .photo{width:clamp(240px,26vw,380px)}
-.stage .photo img{width:100%;aspect-ratio:2/3;object-fit:cover}
-.stage .right{display:grid;gap:24px;align-content:center;max-width:34ch;opacity:0;animation:rise 1.8s var(--ease) .6s forwards}
-.stage .lead{font-family:var(--serif);font-size:clamp(24px,2.2vw,32px);line-height:1.25}
-.facts{display:grid;gap:2px;font-size:15px;color:var(--text-2)}
-@keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.listen{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 20px 0 16px;border:1px solid var(--rule);border-radius:999px;background:rgba(14,12,8,.55);color:var(--text);font:500 15px var(--sans);cursor:pointer;justify-self:start;transition:border-color .2s}
-.listen:hover{border-color:var(--lamp)}
-.listen i{width:10px;height:10px;border-radius:50%;background:var(--text-2);transition:background .2s}
-.listen[aria-pressed="true"] i{background:var(--brake)}
-.cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:14px;color:var(--text-2);text-decoration:none}
-.cue:hover{color:var(--lamp)}
 
-/* chapters */
-.ch{padding:clamp(88px,12vw,180px) 0;position:relative}
-.ch + .ch{border-top:1px solid var(--rule)}
-.ch-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:clamp(32px,5vw,72px)}
-.ch-head h2{font-size:clamp(52px,7vw,116px)}
-.ch-head h2 .ko{font-size:.62em;color:var(--lamp);margin-right:.3em;font-weight:700}
-.ch-head .meta{text-align:right;font-size:15px;color:var(--text-2);flex:none}
-.lede{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.25;max-width:26ch}
-.body p{max-width:54ch;color:var(--text-2)}
-.body p+p{margin-top:16px}
-.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:end}
-.split.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-blockquote.pull{font-family:var(--serif);font-style:italic;font-size:clamp(22px,1.9vw,28px);line-height:1.3;margin:28px 0;padding-top:24px;border-top:1px solid var(--rule)}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--lamp);color:var(--road);text-decoration:none;font-weight:600;font-size:16px;transition:background .2s}
-.btn:hover{background:var(--text)}
-.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--rule)}
-.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--lamp);color:var(--lamp)}
-.link{color:var(--text);text-underline-offset:5px;text-decoration-thickness:1px}
-.link:hover{color:var(--lamp)}
-
-/* zoomable images */
-.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;color:inherit;text-align:left}
-.zoom img{width:100%;height:100%;object-fit:cover}
-
-/* synth: grains drift over the screenshot as amber specks while a bottle plays */
-.instrument{position:relative;overflow:hidden;background:var(--road-2)}
-.instrument img{width:100%;filter:brightness(.62) sepia(.25);transition:filter .6s}
-.instrument.live img{filter:brightness(.42) sepia(.3)}
-.instrument canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.bottles{list-style:none;margin-top:12px;border-top:1px solid var(--rule)}
-.bottles button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:16px;width:100%;padding:14px 0;border-bottom:1px solid var(--rule);box-sizing:border-box}
-.bottles .w{font-family:var(--serif);font-size:clamp(36px,4vw,58px);line-height:1;color:var(--text-2);transition:color .3s}
-.bottles .d{font-size:14px;color:var(--text-2);text-align:right}
-.bottles .d b{display:block;font-weight:500;color:var(--text-2)}
-.bottles button:hover .w{color:var(--text)}
-.bottles button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
-.bottles li.on .w{color:var(--lamp)}
-.bottles li.on .d b{color:var(--brake)}
-.state{margin-top:16px;font-size:14px;color:var(--text-2);min-height:1.65em}
-
-/* memory details as a contact sheet: small, so the white gallery walls do not glare in the night */
-.sheet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
-.sheet .zoom img{aspect-ratio:3/4;filter:brightness(.86);transition:filter .3s}
-.sheet .zoom:hover img{filter:none}
-
-.quote{padding:clamp(120px,16vw,240px) var(--pad);text-align:center;background:radial-gradient(ellipse at 50% 50%,rgba(217,164,65,.13),transparent 60%)}
-.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(46px,6.8vw,112px);line-height:1;color:var(--lamp);max-width:14ch;margin:0 auto}
-.quote p{margin-top:28px;color:var(--text-2);font-size:15px}
-
-/* fog: three frames, like three moments from one drive */
-.drive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
-.drive .zoom img{aspect-ratio:2/3}
-.drive figure:nth-child(2){transform:translateY(clamp(24px,4vw,64px))}
-
-.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
-.other .zoom{background:var(--road-2);margin-bottom:18px}
-.other .zoom img{aspect-ratio:4/5;object-fit:contain}
-.other h3{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1}
-.other .y{font-size:14px;color:var(--text-2);margin:4px 0 10px}
-.other p{font-size:16px;color:var(--text-2)}
-
-.tools{list-style:none;border-top:1px solid var(--rule)}
-.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:16px 28px;align-items:center;padding:26px 0;border-bottom:1px solid var(--rule)}
-.tool h3{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.1}
-.tool .kor{display:block;font-size:15px;color:var(--text-2);margin-top:4px}
-.tool p{font-size:16px;color:var(--text-2)}
-.tool .m{font-size:14px;color:var(--text-2);margin-top:6px;font-variant-numeric:tabular-nums}
-.shots{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--road-3) transparent}
-.shots .zoom{flex:none;width:auto}
-.shots img{height:120px;width:auto;opacity:.85;transition:opacity .2s}
-.shots .zoom:hover img{opacity:1}
-
-.end{padding:clamp(100px,12vw,180px) 0 40px;background:linear-gradient(var(--road),var(--road-2))}
-.end .split{align-items:start}
-dl{display:grid;grid-template-columns:120px 1fr;gap:10px 20px;font-size:16px;margin-top:28px}
-dt{color:var(--text-2)}
-.mail{display:inline-block;font-family:var(--serif);font-size:clamp(30px,3vw,46px);line-height:1.05;color:var(--lamp);text-decoration:none;margin-top:16px;white-space:nowrap}
-.mail:hover{color:var(--text)}
-footer{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(80px,10vw,140px);padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--text-2)}
-footer a{text-decoration:none}
-footer a:hover{color:var(--lamp)}
-
-/* lightbox */
-dialog.lb{margin:auto;max-width:min(92vw,1400px);max-height:92vh;border:0;padding:0;background:transparent;color:var(--text);overflow:visible}
-dialog.lb::backdrop{background:rgba(8,7,4,.92);backdrop-filter:blur(6px)}
-dialog.lb img{max-width:min(92vw,1400px);max-height:84vh;width:auto;margin:0 auto}
-dialog.lb p{margin-top:12px;font-size:14px;color:var(--text-2);text-align:center;max-width:70ch;margin-inline:auto}
-dialog.lb button{position:fixed;top:16px;right:16px;min-width:48px;min-height:48px;border-radius:999px;border:1px solid var(--rule);background:var(--road);color:var(--text);font:500 15px var(--sans);cursor:pointer;padding:0 18px}
-dialog.lb button:hover{border-color:var(--lamp)}
-
-@media (max-width:900px){
-  nav ul li:nth-child(n+4){display:none}
-  nav{background:var(--road);border-bottom:1px solid var(--rule)}
-  nav .wrap{height:56px}
-  .stage{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
-  .stage h1{text-align:center;order:-1}
-  .stage .right{justify-items:center}
-  .listen{justify-self:center}
-  .split,.split.rev,.others,.end .split{grid-template-columns:minmax(0,1fr)}
-  .ch-head{flex-direction:column;align-items:flex-start;gap:12px}
-  .ch-head .meta{text-align:left}
-  .sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .mail{white-space:normal}
-  .drive figure:nth-child(2){transform:none}
-  .tool{grid-template-columns:minmax(0,1fr);gap:10px}
-  .tool .btn{justify-self:start}
-}
-@media (max-width:560px){
-  .drive{grid-template-columns:minmax(0,1fr);gap:16px}
-  .bottles .d{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .fz,.fz.in{filter:none;opacity:1;transform:none;transition:none}
-  .stage h1,.stage .right{animation:none;opacity:1}
+@media(max-width:900px){
+  .app{grid-template-columns:40px minmax(0,1fr);gap:var(--s3) var(--s4);align-items:start}
+  .glyph{width:40px;height:40px}
+  .snd{grid-template-columns:44px minmax(0,1fr) auto}
+  .play{width:44px;height:44px}
+  .app .act{grid-column:2;justify-self:start}
+  .shots{grid-column:1 / -1}
+  .shots img{height:112px}
+  .synth .side{justify-items:start;text-align:left}
+  .nav-name span{display:none}
+  .hero .wrap,.notes,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .idx{grid-template-columns:minmax(0,1fr) 48px}
+  .idx .m{display:none}
+  .panel{padding:var(--s6)}
 }
 </style>
 </head>
-<body class="no-js">
-<script>document.body.classList.remove('no-js')</script>
-<a class="skip" href="#paper">Skip to the work</a>
+<body>
 
-<nav aria-label="Main"><div class="wrap">
-  <a class="name" href="../">Jaemin Jung</a>
-  <ul>
-    <li><a href="#paper">Works</a></li>
-    <li><a href="#synth">Sounds</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#other">Other work</a></li>
-    <li><a href="#tools">Tools</a></li>
-    <li><a href="#about">About</a></li>
-  </ul>
-</div></nav>
+<nav class="nav solid" aria-label="Main">
+  <div class="wrap">
+    <a href="../" data-channel class="nav-name" aria-label="Jaemin Jung, home">Jaemin Jung<span>Craft media artist</span></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#sounds">Sounds</a>
+      <a href="#other">Other work</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="../" data-channel>Home</a>
+    </div>
+  </div>
+</nav>
 
 <header class="hero" id="top">
-  <div class="haze" id="haze" aria-hidden="true"></div>
-  <div class="stage">
-    <h1 class="serif">Jaemin<i>Jung</i></h1>
-    <figure class="photo"><img class="fz" src="img/fog-1.jpg" width="533" height="800" alt="Streetlamps blooming through fog over a dark highway, from the Fog Series, 2023"></figure>
-    <div class="right">
+  <div class="wrap">
+    <div>
+      <h1>Jaemin Jung</h1>
       <p class="lead">Records that hold half-remembered words, roads lost in fog, a world built at 1:12.</p>
-      <div class="facts"><span>Craft media artist, Toronto</span><span>BFA Craft Media Arts, AUArts 2026</span><span>Installation, sound, photography, painting, objects</span></div>
-      <button class="listen" type="button" id="listen" aria-pressed="false"><i aria-hidden="true"></i><span>Listen to a glass bottle</span></button>
+      <div class="facts">
+        <span class="label">Selected works, 2023 to 2026</span>
+        <span class="label">Installation, photography, digital painting and object design</span>
+        <span class="label">BFA Craft Media Arts, AUArts 2026</span>
+        <span class="label">Toronto</span>
+      </div>
     </div>
+    <figure>
+      <img src="../papers/matter-of-noise-cover.jpg" width="1000" height="838" alt="The Matter of Noise: a cassette player on a white plinth in a dark room, lit by a single spotlight">
+      <figcaption class="tomb">
+        <span class="who">Jaemin Jung</span>
+        <span><span class="ttl">The Matter of Noise</span>, 2026</span>
+        <span class="med">Installation and graduating paper</span>
+      </figcaption>
+    </figure>
   </div>
-  <a class="cue" href="#paper">Into the fog</a>
 </header>
 
-<main>
-<section class="ch" id="paper" aria-labelledby="paper-h"><div class="wrap">
-  <div class="ch-head"><h2 class="serif" id="paper-h">The Matter of Noise</h2><p class="meta">Graduating paper and installation<br>March 2026</p></div>
-  <div class="split">
-    <button class="zoom" type="button"><img class="fz" src="img/matter-of-noise-cover.jpg" width="1000" height="838" alt="The Matter of Noise: a cassette player on a white plinth in a dark room, lit by a single spotlight" loading="lazy"></button>
-    <div>
-      <p class="lede">Constructing immersive experience through analog and digital noise in contemporary art.</p>
-      <blockquote class="pull">“Noise is usually treated as something unwanted. In sound art, it appears exactly when systems fail, distort or exceed their purpose, and it carries something a clean signal cannot.”</blockquote>
-      <p class="small">Alberta University of the Arts, MADT 451: Advanced Practice in Media Arts, 15 pages</p>
-      <div class="acts"><a class="btn" href="https://eddjmj.github.io/papers/The-Matter-of-Noise-Jaemin-Jung.pdf" target="_blank" rel="noopener">Read the paper</a><a class="link" href="https://eddjmj.github.io/papers/The-Matter-of-Noise-Jaemin-Jung.pdf" download>Download PDF</a></div>
-    </div>
+<section class="index" id="work">
+  <div class="wrap">
+    <h2>Works</h2>
+    <a href="#paper" class="idx"><span class="t"><span class="n">1</span>The Matter of Noise</span><span class="label m">Graduating paper</span><span class="label y">2026</span></a>
+    <a href="#synth" class="idx"><span class="t"><span class="n">2</span>Glass Bottle Granular Synth</span><span class="label m">Web instrument</span><span class="label y"></span></a>
+    <a href="#p01" class="idx"><span class="t"><span class="n">3</span><span lang="ko">기억</span>, Memory</span><span class="label m">Installation</span><span class="label y">2024</span></a>
+    <a href="#p02" class="idx"><span class="t"><span class="n">4</span>Fog Series</span><span class="label m">Photography</span><span class="label y">2023</span></a>
+    <a href="#other" class="idx more"><span class="t">Other work</span><span class="label m">Hope Over Fear, TTX, Constructed Realities</span><span class="label y"></span></a>
   </div>
-</div></section>
-
-<section class="ch" id="synth" aria-labelledby="synth-h"><div class="wrap">
-  <div class="ch-head"><h2 class="serif" id="synth-h">Glass Bottle Granular Synth</h2><p class="meta">Web instrument<br>Runs in your browser</p></div>
-  <div class="split rev">
-    <div>
-      <p class="lede"><span class="ko" lang="ko" style="display:block;font-size:.66em;color:var(--lamp);margin-bottom:8px">유리병 소리를 녹음해 그레인 구름으로 연주하는 신스</span>Record a glass bottle, then play it back as a cloud of tiny, tuned grains.</p>
-      <ul class="bottles" id="bottles" aria-label="The synth’s four example bottles"></ul>
-      <p class="state" id="state" aria-live="polite">Each bottle plays live, with the synth’s own grain engine.</p>
-      <div class="acts"><a class="btn" href="https://eddjmj.github.io/glass-synth/">Open the synth</a><span class="small">Allow the microphone to record your own bottle</span></div>
-    </div>
-    <div class="instrument fz" id="instrument">
-      <img src="img/synth-edge-scrape.jpg" width="1280" height="860" alt="The synth playing the Edge scrape example: grains scattered over the recording's waveform, with feature switches and scale buttons beside it" loading="lazy">
-      <canvas id="grains" aria-hidden="true"></canvas>
-    </div>
-  </div>
-</div></section>
-
-<section class="ch" id="memory" aria-labelledby="memory-h"><div class="wrap">
-  <div class="ch-head"><h2 class="serif" id="memory-h"><span class="ko" lang="ko">기억</span>Memory</h2><p class="meta">Gallery installation, 2024<br>Vinyl, paper, turntable, projection</p></div>
-  <div class="split" style="align-items:center">
-    <button class="zoom" type="button"><img class="fz" src="img/memory-pedestal-1.jpg" width="675" height="900" alt="A turntable on a pedestal under a projector in a dark gallery" loading="lazy" style="max-height:86vh"></button>
-    <div>
-      <p class="lede">Vinyl records as archaeological objects.</p>
-      <div class="body" style="margin-top:24px"><p>Each holds a fragment of language, Korean and English running in parallel, naming the emotional residue of things half-remembered.</p><p>A turntable plays. A projector throws light. The sound of the needle is the sound of trying to recall.</p></div>
-    </div>
-  </div>
-  <div class="sheet" style="margin-top:clamp(40px,6vw,88px)">
-    <button class="zoom" type="button"><img class="fz" src="img/memory-sleeves.jpg" alt="Four black record sleeves arranged in a square, each cut open to show a coloured label and hand-lettered Korean and English text" loading="lazy"></button>
-    <button class="zoom" type="button"><img class="fz" src="img/memory-grid.jpg" alt="Record sleeves arranged in a grid, labels in red, blue and cream" loading="lazy"></button>
-    <button class="zoom" type="button"><img class="fz" src="img/memory-plinth.jpg" alt="Records leaning on a white plinth and lying flat, hand-lettered in white" loading="lazy"></button>
-    <button class="zoom" type="button"><img class="fz" src="img/memory-single.jpg" alt="Single record sleeve with Korean text on a grey wall" loading="lazy"></button>
-    <button class="zoom" type="button"><img class="fz" src="img/memory-wall.jpg" alt="Four records hung on a white wall" loading="lazy"></button>
-    <button class="zoom" type="button"><img class="fz" src="img/binocular-mountain.jpg" alt="Snow-capped mountain seen through a circular binocular frame" loading="lazy"></button>
-  </div>
-  <p class="small" style="margin-top:14px">Six views of the installation. Select any image to see it larger.</p>
-</div></section>
-
-<section class="quote" aria-label="Quote">
-  <blockquote>Memory doesn’t fade. It transforms.</blockquote>
-  <p>From <span lang="ko">기억</span>, Memory, 2024</p>
 </section>
 
-<section class="ch" id="fog" aria-labelledby="fog-h"><div class="wrap">
-  <div class="ch-head"><h2 class="serif" id="fog-h">Fog Series</h2><p class="meta">Three photographs, 2023<br>Shot at night from a moving vehicle</p></div>
-  <div class="drive">
-    <figure><button class="zoom" type="button"><img class="fz" src="img/fog-1.jpg" width="533" height="800" alt="Streetlamps blooming through fog over a dark highway" loading="lazy"></button></figure>
-    <figure><button class="zoom" type="button"><img class="fz" src="img/fog-2.jpg" width="533" height="800" alt="Amber fog with headlights and a red tail light" loading="lazy"></button></figure>
-    <figure><button class="zoom" type="button"><img class="fz" src="img/fog-3.jpg" width="533" height="800" alt="Fog at night, a car's brake lights trailing ahead" loading="lazy"></button></figure>
-  </div>
-  <div class="split" style="margin-top:clamp(64px,8vw,120px);align-items:start">
-    <p class="lede">Fog reduces visibility to its most essential elements.</p>
-    <div class="body"><p>Nocturnal studies of road and light: the bloom of a streetlamp, the red trail of brake lights. These images sit between documentation and hallucination.</p></div>
-  </div>
-</div></section>
-
-<section class="ch" id="other" aria-labelledby="other-h"><div class="wrap">
-  <div class="ch-head"><h2 class="serif" id="other-h">Other work</h2><p class="meta">Painting, object design and<br>staged photography, 2023 to 2024</p></div>
-  <div class="others">
-    <article class="other"><button class="zoom" type="button"><img class="fz" src="img/hope-over-fear.jpg" alt="Hope Over Fear: a garden above, a deep blue void below, a lone eye floating between, with the handwritten words 'hope over fear' and 'deepest fear'" loading="lazy"></button><h3>Hope Over Fear</h3><p class="y">2024 · Digital painting, Procreate</p><p>A garden above, a deep blue void below, and a lone eye floating between. The text names both states at once: hope over fear, and the deepest fear.</p></article>
-    <article class="other"><button class="zoom" type="button"><img class="fz" src="img/snake-tarot-mockup.jpg" alt="Front, back and box mock-ups of The Snake tarot card, a white serpent coiled among flowers on black" loading="lazy"></button><h3>TTX, The Snake Tarot</h3><p class="y">2023 · Object design</p><p>A custom tarot card and collector box. The serpent as transformation, coiled knowledge and cyclical time, in black foil on matte board.</p></article>
-    <article class="other"><button class="zoom" type="button"><img class="fz" src="img/constructed-dog.jpg" alt="A toy dog standing before a backlit screen showing a garden path" loading="lazy"></button><h3>Constructed Realities</h3><p class="y">2023 · Photography, miniature set</p><p>Toy figurines staged against backlit screens at 1:12 and photographed up close. The green screen becomes a world; the figurine becomes a subject.</p></article>
-  </div>
-</div></section>
-
-<section class="ch" id="tools" aria-labelledby="tools-h"><div class="wrap">
-  <div class="ch-head"><h2 class="serif" id="tools-h">Small tools</h2><p class="meta">For Windows. Made for my own desk<br>and my own noise</p></div>
-  <ul class="tools">
-    <li class="tool">
-      <h3>Scribble Notes<span class="kor ko" lang="ko">그림도 그릴 수 있는 메모장</span></h3>
-      <div><p>Notes you can type and draw on. Use one as a window, a sticky note or a panel docked to the screen edge.</p><p class="m">v1.0.0 · Windows x64 · 151 MB</p></div>
-      <a class="btn ghost" href="https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/scribble-notes-v1.0.0" aria-label="Download Scribble Notes">Download</a>
-      <div class="shots">
-        <button class="zoom" type="button"><img src="img/notes-on-desktop.jpg" alt="A sticky note open on a night-city desktop wallpaper" loading="lazy"></button>
-        <button class="zoom" type="button"><img src="img/notes-window-tools.png" alt="Window mode with the drawing tools: pen, highlighter, eraser, colours and brush size" loading="lazy"></button>
-        <button class="zoom" type="button"><img src="img/notes-sticky.png" alt="Sticky note mode" loading="lazy"></button>
-        <button class="zoom" type="button"><img src="img/notes-pinned.png" alt="Sticky note pinned on top" loading="lazy"></button>
-      </div>
-    </li>
-    <li class="tool">
-      <h3>Desktop Clock<span class="kor ko" lang="ko">배경화면 위 투명 시계 위젯</span></h3>
-      <div><p>A see-through clock that sits on your wallpaper. Drag to move, right-click for options. Run DesktopClock.vbs.</p><p class="m">v1.0 · Windows 10/11 · 9 KB</p></div>
-      <a class="btn ghost" href="https://eddjmj.github.io/downloads/DesktopClock.zip" aria-label="Download Desktop Clock">Download</a>
-      <div class="shots"><button class="zoom" type="button"><img src="img/clock-widget.png" alt="The clock showing 5:32:37 PM and Saturday, December 5, 2026 over a background image" loading="lazy"></button></div>
-    </li>
-    <li class="tool">
-      <h3>Raid Tracker<span class="kor ko" lang="ko">로스트아크 주간 레이드 트래커</span></h3>
-      <div><p>Keep track of your Lost Ark weekly raids across characters.</p><p class="m">v1.0.0 · Windows x64 · 103 MB</p></div>
-      <a class="btn ghost" href="https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/raid-tracker-v1.0.0" aria-label="Download Raid Tracker">Download</a>
-      <div class="shots"><button class="zoom" type="button"><img src="img/raid-tracker-example.jpg" alt="Raid Tracker with six example characters, their weekly raids checked off and gold totals at the top" loading="lazy"></button></div>
-    </li>
-  </ul>
-  <p class="small" style="margin-top:20px;max-width:72ch">Windows may show a SmartScreen warning because these apps aren’t signed. Click More info, then Run anyway.<br><span lang="ko">처음 실행하면 Windows SmartScreen 창이 뜰 수 있습니다. 추가 정보 → 실행을 누르세요.</span></p>
-</div></section>
-</main>
-
-<section class="end" id="about" aria-label="About and contact"><div class="wrap">
-  <div class="split">
+<!-- 1 THE MATTER OF NOISE -->
+  <section class="band toned paper" style="--from:var(--bg);--tone:var(--tone-paper)" id="paper" aria-labelledby="paper-h"><div class="wrap two">
+    <figure><img src="img/memory-pedestal-1.jpg" alt="A turntable on a pedestal under a projector in a dark gallery." width="675" height="900" loading="lazy"></figure>
     <div>
-      <p class="lede" style="max-width:24ch">I make work about how memory holds on, and how it changes.</p>
-      <div class="body" style="margin-top:20px"><p>Records, roads at night, small constructed worlds. Elsewhere I work small: miniature sets, toy figurines and tarot imagery, where constructed reality is made visible and the seams are left showing.</p></div>
-      <dl><dt>Based in</dt><dd>Toronto, Ontario</dd><dt>Education</dt><dd>BFA Craft Media Arts<br>Alberta University of the Arts, 2026</dd><dt>Languages</dt><dd>Korean, English</dd><dt>Open to</dt><dd>Exhibitions, collaborations, commissions</dd></dl>
+      <p class="small">Graduating paper, March 2026</p>
+      <h2 id="paper-h"><span class="n">1</span>The Matter of Noise</h2>
+      <p class="lede">Constructing immersive experience through analog and digital noise in contemporary art.</p>
+      <blockquote>Noise is usually treated as something unwanted. In sound art, it appears exactly when systems fail, distort or exceed their purpose, and it carries something a clean signal cannot.</blockquote>
+      <p class="cite small">Alberta University of the Arts, MADT 451: Advanced Practice in Media Arts, 15 pages</p>
+      <div class="acts">
+        <a class="btn" href="../papers/The-Matter-of-Noise-Jaemin-Jung.pdf" target="_blank" rel="noopener">Read the paper</a>
+        <a class="link" href="../papers/The-Matter-of-Noise-Jaemin-Jung.pdf" download>Download PDF</a>
+      </div>
     </div>
-    <div id="contact">
-      <p class="small">For exhibitions, collaborations and freelance commissions</p>
-      <a class="mail" href="mailto:jung99850@gmail.com">jung99850@<wbr>gmail.com</a>
+  </div></section>
+
+<!-- 2 GLASS BOTTLE GRANULAR SYNTH -->
+  <section class="band toned synth" id="synth" style="--from:var(--tone-paper);--tone:var(--tone-synth)" aria-labelledby="synth-h"><div class="wrap">
+    <div class="two">
+      <div>
+        <h2 id="synth-h"><span class="n">2</span>Glass Bottle Granular Synth</h2>
+        <p class="lede"><span lang="ko" class="ko">유리병 소리를 녹음해 그레인 구름으로 연주하는 신스</span>Record a glass bottle, then play it back as a cloud of tiny, tuned grains.</p>
+      </div>
+      <div class="side">
+        <p class="small">Web app, runs in your browser. Allow the microphone when asked, or play the built-in examples.</p>
+        <div class="acts"><a class="btn" href="../glass-synth/">Open synth</a></div>
+      </div>
+    </div>
+    <a class="shot" href="../glass-synth/"><img src="../shots/synth-edge-scrape.jpg" alt="The synth playing the Edge scrape example: grains scattered over the recording's waveform, with the feature switches and scale buttons beside it" width="1280" height="860" loading="lazy"></a>
+  </div></section>
+
+<!-- SOUNDS FROM THE SYNTH: the four example bottles, played live by a copy of the synth's grain engine (script below) -->
+  <section class="band toned sounds" id="sounds" style="--from:var(--tone-synth);--tone:var(--tone-synth)" aria-labelledby="sounds-h"><div class="wrap two">
+    <div>
+      <h2 id="sounds-h">Sounds from the synth</h2>
+      <p class="lede">The synth's four example bottles. Each one plays live in your browser, as a cloud of tiny tuned grains, the same way the synth plays it.</p>
+    </div>
+    <div><ul class="snds" id="sound-list"></ul></div>
+  </div></section>
+
+<!-- 3 MEMORY -->
+<section class="work toned" id="p01" style="--from:var(--tone-synth);--tone:var(--tone-memory)">
+  <div class="wrap">
+    <div class="work-head"><h2><span class="n">3</span><span lang="ko">기억</span>, Memory</h2></div>
+    <div class="plate tall"><img src="img/memory-sleeves.jpg" width="1000" height="666" loading="lazy" decoding="async" alt="Four black record sleeves arranged in a square, each cut open to show a coloured label and hand-lettered Korean and English text"></div>
+    <div class="grid g2 r34">
+      <img src="img/memory-single.jpg" width="533" height="800" loading="lazy" decoding="async" alt="Single record sleeve with Korean text on a grey wall">
+      <img src="img/memory-grid.jpg" width="900" height="599" loading="lazy" decoding="async" alt="Record sleeves arranged in a grid, labels in red, blue and cream">
+    </div>
+    <div class="notes">
+      <div>
+        <div class="tomb" style="margin-top:0;border-top:none;padding-top:0">
+          <span class="who">Jaemin Jung</span>
+          <span><span class="ttl"><span lang="ko">기억</span>, Memory</span>, 2024</span>
+          <span class="med">Vinyl, paper, turntable, projection</span>
+          <span class="med">Gallery installation, Korean and English</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>Vinyl records as archaeological objects. Each holds a fragment of language, Korean and English running in parallel, naming the emotional residue of things half-remembered.</p>
+        <p>A turntable plays. A projector throws light. The sound of the needle is the sound of trying to recall.</p>
+      </div>
+    </div>
+    <div class="grid g4 r11" style="margin-top:var(--s7)">
+      <img src="img/memory-pedestal-1.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Pedestal with turntable under a projector in a dark gallery">
+      <img src="img/memory-pedestal-2.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Pedestal with turntable, second view">
+      <img src="img/memory-wall.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Four records hung on a white wall">
+      <img src="img/binocular-mountain.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Snow-capped mountain seen through a circular binocular frame">
+    </div>
+    <div class="plate"><img src="img/memory-plinth.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Records leaning on a white plinth and lying flat, hand-lettered in white" style="max-height:70vh;object-fit:cover"></div>
+  </div>
+</section>
+
+<section class="quote toned" style="--from:var(--tone-memory);--tone:var(--tone-memory)">
+  <div class="wrap">
+    <blockquote>Memory doesn’t fade. It transforms.</blockquote>
+    <p class="label">From <span lang="ko">기억</span>, Memory, 2024</p>
+  </div>
+</section>
+
+<!-- 4 FOG -->
+<section class="work toned" id="p02" style="--from:var(--tone-memory);--tone:var(--tone-fog)">
+  <div class="wrap">
+    <div class="work-head"><h2><span class="n">4</span>Fog Series</h2></div>
+    <div class="grid g3 r23">
+      <img src="img/fog-1.jpg" width="533" height="800" loading="lazy" decoding="async" alt="Streetlamps blooming through fog over a dark highway">
+      <img src="img/fog-2.jpg" width="533" height="800" loading="lazy" decoding="async" alt="Amber fog with headlights and a red tail light">
+      <img src="img/fog-3.jpg" width="533" height="800" loading="lazy" decoding="async" alt="Fog at night, a car's brake lights trailing ahead">
+    </div>
+    <div class="notes">
+      <div class="tomb" style="margin-top:0;border-top:none;padding-top:0">
+        <span class="who">Jaemin Jung</span>
+        <span><span class="ttl">Fog Series</span>, 2023</span>
+        <span class="med">Three photographs, DSLR</span>
+        <span class="med">Shot at night from a moving vehicle</span>
+      </div>
+      <div class="body">
+        <p>Nocturnal studies of road and light. Fog reduces visibility to its most essential elements: the bloom of a streetlamp, the red trail of brake lights. These images sit between documentation and hallucination.</p>
+      </div>
     </div>
   </div>
-  <footer><span>© 2026 Jaemin Jung · Toronto</span><a href="../">Home</a></footer>
-</div></section>
+</section>
 
-<dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" id="lb-close">Close</button><img alt=""><p></p></dialog>
+<!-- OTHER WORK: same list as the small tools, rendered by the script below -->
+  <section class="band toned" id="other" style="--from:var(--tone-fog);--tone:var(--tone-hope)" aria-labelledby="other-h"><div class="wrap two">
+    <div>
+      <h2 id="other-h">Other work</h2>
+      <p class="lede">Painting, object design and staged photography, 2023 to 2024.</p>
+    </div>
+    <div><ul class="apps" id="others"></ul></div>
+  </div></section>
+
+  <section class="band toned" id="tools" style="--from:var(--tone-hope);--tone:var(--tone-apps)" aria-labelledby="web-h"><div class="wrap two">
+    <div>
+      <h2 id="web-h">Small tools</h2>
+      <p class="lede">More tools, made for my own desk and my own noise.</p>
+    </div>
+    <div>
+      <div class="apps-block" aria-labelledby="win-h">
+        <h3 class="group" id="win-h">For Windows</h3>
+        <p class="how">Download the zip, unzip it anywhere, then run the app inside. Nothing to install.</p>
+        <ul class="apps" id="win"></ul>
+        <p class="smartscreen">
+          <span lang="ko">처음 실행하면 Windows SmartScreen 창이 뜰 수 있습니다. 서명되지 않은 앱이라서 그렇습니다. <strong>추가 정보 → 실행</strong>을 누르세요.</span><br>
+          Windows may show a SmartScreen warning because these apps aren’t signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>.
+        </p>
+      </div>
+    </div>
+  </div></section>
+
+<!-- ABOUT -->
+<section class="about toned" id="about" style="--from:var(--tone-apps);--tone:var(--bg)">
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      <dl class="dl">
+        <dt class="label">Based in</dt><dd>Toronto, Ontario</dd>
+        <dt class="label">Education</dt><dd>BFA, Craft Media Arts<br>Alberta University of the Arts, 2026</dd>
+        <dt class="label">Languages</dt><dd>Korean, English</dd>
+        <dt class="label">Open to</dt><dd>Exhibitions, collaborations, commissions</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="lead">I make work about how memory holds on and how it changes: records, roads at night, small constructed worlds.</p>
+      <div class="body">
+        <p>In the <em>Memory</em> series, vinyl records become archaeological artifacts. Each holds a fragment of language, Korean and English in parallel, naming the residue of things half-remembered.</p>
+        <p>The night photographs treat the camera as an instrument of estrangement. Through fog and motion blur, familiar roads become closer to dream than document.</p>
+        <p>Elsewhere I work small: miniature sets, toy figurines and tarot imagery, where constructed reality is made visible and the seams are left showing.</p>
+      </div>
+      <div class="disc">
+        <div>Installation</div>
+        <div>Digital painting</div>
+        <div>Photography</div>
+        <div>Object design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p>For exhibitions, collaborations and freelance commissions.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:jung99850@gmail.com"><span class="mail">jung99850@gmail.com</span><span class="label">Email</span></a>
+      <a href="#"><span>Instagram</span><span class="label">Link</span></a>
+      <a href="#"><span>Behance</span><span class="label">Link</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="label">© 2026 Jaemin Jung</span>
+    <span class="label">Toronto</span>
+  </div>
+</footer>
 
 <script>
-// ── Grain engine: the four example bottles from glass-synth/index.html, played live. Copied from the synth so each bottle sounds as it does there. ──
-const Grain = (function () {
+// mark the nav link for the section in view
+const links=[...document.querySelectorAll('.nav-links a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const id=e.target.dataset.nav||e.target.id;
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('#work,.work,.quote,#paper,#synth,#sounds,#other,#tools,#about,#contact').forEach(el=>{
+  if(el.matches('.work,.quote,#paper,#synth'))el.dataset.nav='work';
+  io.observe(el);
+});
+</script>
+<script>
+  // ── App list: edit here. "url" empty = not available yet. ──
+  const ICONS = {
+    bottle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v5c0 1.5 4 3 4 7v6.5A1.5 1.5 0 0 1 16.5 22h-9A1.5 1.5 0 0 1 6 20.5V14c0-4 4-5.5 4-7z"/><circle cx="10" cy="15" r=".9" fill="currentColor"/><circle cx="14" cy="13" r="1.3" fill="currentColor"/><circle cx="13" cy="18" r=".7" fill="currentColor"/></svg>',
+    raid:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8.5l1.5 1.5L12 7.5M8 14.5l1.5 1.5 2.5-2.5M14.5 9h2M14.5 15h2"/></svg>',
+    notes:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M8 15c1.5-3 2.5 1 4-1.5s2.5 1 4-1"/><path d="M8 8h5"/></svg>',
+    paint:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg>',
+    card:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="1.5"/><path d="M10 8c2-1.5 4 0 2 2s0 3.5 2 2"/><path d="M9 17h6"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+    clock:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8"/><circle cx="12" cy="11" r="4"/><path d="M12 9v2l1.5 1"/></svg>'
+  };
+
+  const APPS = [
+    {
+      group: "win", icon: "notes",
+      name: "Scribble Notes",
+      ko: "그림도 그릴 수 있는 메모장",
+      desc: "Notes you can type and draw on. Use one as a window, a sticky note or a panel docked to the screen edge.",
+      meta: ["v1.0.0", "Windows x64", "151 MB"],
+      shots: [
+        ["../shots/notes-on-desktop.jpg", "A sticky note open on a night-city desktop wallpaper"],
+        ["../shots/notes-window-tools.png", "Window mode with the drawing tools: pen, highlighter, eraser, colours and brush size"],
+        ["../shots/notes-sticky.png", "Sticky note mode"],
+        ["../shots/notes-pinned.png", "Sticky note pinned on top"]
+      ],
+      url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/scribble-notes-v1.0.0", label: "Download"
+    },
+    {
+      group: "win", icon: "clock",
+      name: "Desktop Clock",
+      ko: "배경화면 위 투명 시계 위젯",
+      desc: "A see-through clock that sits on your wallpaper. Drag to move, right-click for options. Run DesktopClock.vbs.",
+      meta: ["v1.0", "Windows 10/11", "9 KB"],
+      shots: [
+        ["../shots/clock-widget.png", "The clock showing 5:32:37 PM and Saturday, December 5, 2026 over a background image"]
+      ],
+      url: "../downloads/DesktopClock.zip", label: "Download"
+    },
+    {
+      group: "win", icon: "raid",
+      name: "Raid Tracker",
+      ko: "로스트아크 주간 레이드 트래커",
+      desc: "Keep track of your Lost Ark weekly raids across characters.",
+      meta: ["v1.0.0", "Windows x64", "103 MB"],
+      shots: [
+        ["../shots/raid-tracker-example.jpg", "Raid Tracker with six example characters, their weekly raids checked off and gold totals at the top"]
+      ],
+      url: "https://github.com/EddJMJ/EddJMJ.github.io/releases/tag/raid-tracker-v1.0.0", label: "Download"
+    }
+  ];
+
+  // ── Other work: the pieces that used to have their own sections ──
+  APPS.push(
+    {
+      group: "others", icon: "paint",
+      name: "Hope Over Fear", ko: "",
+      desc: "A garden above, a deep blue void below, and a lone eye floating between. The text names both states at once: hope over fear, and the deepest fear.",
+      meta: ["2024", "Digital painting, Procreate"],
+      shots: [["img/hope-over-fear.jpg", "Hope Over Fear, full painting with handwritten words 'hope over fear' and 'deepest fear'"]],
+      url: "img/hope-over-fear.jpg", label: "View"
+    },
+    {
+      group: "others", icon: "card",
+      name: "TTX, The Snake Tarot", ko: "",
+      desc: "A custom tarot card and collector box. The serpent as transformation, coiled knowledge and cyclical time, in black foil on matte board.",
+      meta: ["2023", "Object design"],
+      shots: [
+        ["img/snake-tarot-mockup.jpg", "Front, back and box mock-ups of The Snake tarot card, a white serpent coiled among flowers on black"],
+        ["img/snake-tarot-box.jpg", "Black box with the snake design, lid lifted"]
+      ],
+      url: "img/snake-tarot-mockup.jpg", label: "View"
+    },
+    {
+      group: "others", icon: "camera",
+      name: "Constructed Realities", ko: "",
+      desc: "Toy figurines staged against backlit screens at 1:12 and photographed up close. The green screen becomes a world; the figurine becomes a subject.",
+      meta: ["2023", "Photography, miniature set"],
+      shots: [
+        ["img/constructed-set.jpg", "A DSLR on artificial grass faces a toy dog in front of a backlit screen showing a garden path"],
+        ["img/constructed-dog.jpg", "Close view of the toy dog standing before the backlit garden screen"]
+      ],
+      url: "img/constructed-set.jpg", label: "View"
+    }
+  );
+
+  for (const a of APPS) {
+    const li = document.createElement("li");
+    li.className = "app";
+    li.innerHTML = `
+      <div class="glyph" aria-hidden="true"></div>
+      <div><h3></h3><p><span class="ko"></span><span class="en"></span></p><div class="meta"></div></div>
+      <a class="act btn"></a>`;
+    li.querySelector(".glyph").innerHTML = ICONS[a.icon];
+    li.querySelector("h3").textContent = a.name;
+    if (a.ko) { li.querySelector(".ko").textContent = a.ko; li.querySelector(".ko").lang = "ko"; } else li.querySelector(".ko").remove();
+    li.querySelector(".en").textContent = a.desc;
+    const meta = li.querySelector(".meta");
+    for (const m of a.meta) { const s = document.createElement("span"); s.textContent = m; meta.appendChild(s); }
+    const btn = li.querySelector(".act");
+    if (a.url) {
+      btn.href = a.url; btn.textContent = a.label;
+      if (a.group === "win" || a.group === "others") btn.classList.add("ghost");
+      if (a.group === "others") { btn.target = "_blank"; btn.rel = "noopener"; }
+      btn.setAttribute("aria-label", a.label + " " + a.name);
+    } else { btn.textContent = "Coming soon"; btn.setAttribute("aria-disabled", "true"); }
+    if (a.shots) {
+      const strip = document.createElement("div");
+      strip.className = "shots";
+      for (const [src, alt] of a.shots) {
+        const link = document.createElement("a");
+        link.href = src; link.target = "_blank"; link.rel = "noopener";
+        const img = document.createElement("img");
+        img.src = src; img.alt = alt; img.loading = "lazy";
+        link.appendChild(img); strip.appendChild(link);
+      }
+      li.appendChild(strip);
+    }
+    document.getElementById(a.group).appendChild(li);
+  }
+
+</script>
+<script>
+  // ── Sounds from the synth: the example bottles from glass-synth/index.html, played live. ──
+  // The data and the grain engine are copied from the synth, so each bottle sounds as it does there.
   const BOTTLES = [
-    { name: "Body tap", desc: "Wide resonance, warm low tone", scale: "pentatonic",
+    { name: "Body tap", desc: "Wide resonance, warm low tone", tint: "--bottle-body", scale: "pentatonic",
       params: { gs: 120, dn: 6, ps: 2, pj: 15, pp: 40, lfo: 8, rv: 50, vol: 85 },
       flags: { scale: true, lfo: true, pan: true, fifth: true, sweep: true },
       glass: { f: 480, partials: [[1,.9,3],[2.76,.35,6],[5.4,.18,12],[8.1,.08,18]], dur: 1.8 } },
-    { name: "Neck ping", desc: "Sharp attack, crisp high tone", scale: "minor",
+    { name: "Neck ping", desc: "Sharp attack, crisp high tone", tint: "--bottle-neck", scale: "minor",
       params: { gs: 30, dn: 16, ps: 8, pj: 38, pp: 25, lfo: 14, rv: 30, vol: 85 },
       flags: { scale: true, lfo: true, pan: true, fifth: false, sweep: false },
       glass: { f: 1240, partials: [[1,.95,8],[2.1,.3,14],[3.7,.12,22],[6.2,.05,30]], dur: 1.2 } },
-    { name: "Edge scrape", desc: "Noisy texture, dense cloud", scale: "chromatic",
+    { name: "Edge scrape", desc: "Noisy texture, dense cloud", tint: "--bottle-edge", scale: "chromatic",
       params: { gs: 22, dn: 22, ps: 12, pj: 55, pp: 50, lfo: 18, rv: 20, vol: 78 },
       flags: { scale: false, lfo: true, pan: true, fifth: false, sweep: true },
       glass: { f: 820, partials: [[1,.6,5],[1.41,.5,7],[2.3,.4,9],[3.1,.35,12],[4.7,.25,16],[7.2,.15,22]], dur: 2.0 } },
-    { name: "Drift cloud", desc: "Slow ambient, deep reverb", scale: "fifths",
+    { name: "Drift cloud", desc: "Slow ambient, deep reverb", tint: "--bottle-drift", scale: "fifths",
       params: { gs: 220, dn: 4, ps: 18, pj: 65, pp: 55, lfo: 4, rv: 72, vol: 72 },
       flags: { scale: true, lfo: true, pan: true, fifth: true, sweep: true },
       glass: { f: 620, partials: [[1,.85,2],[1.86,.4,4],[3.4,.2,7],[5.8,.1,11]], dur: 2.2 } }
   ];
-  const SCALES = { pentatonic: [0,3,5,7,10], minor: [0,2,3,5,7,8,10], chromatic: [0,1,2,3,4,5,6,7,8,9,10,11], fifths: [0,7,2,9,4] };
-  const SCALE_NAMES = { pentatonic: "Pentatonic", minor: "Minor", chromatic: "Chromatic", fifths: "Fifths" };
-  let ctx, master, dry, wet, cur = null, curI = null, raf = null;
-  const G = { BOTTLES, SCALE_NAMES, onchange: null, onlevel: null, ongrain: null };
-  function init() {
-    if (ctx) return;
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain();
-    const n = ctx.sampleRate * 2.5, ir = ctx.createBuffer(2, n, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.8); }
-    const rev = ctx.createConvolver(); rev.buffer = ir;
-    dry = ctx.createGain(); wet = ctx.createGain();
-    master.connect(dry); master.connect(rev); rev.connect(wet);
-    dry.connect(ctx.destination); wet.connect(ctx.destination);
-  }
-  function glassBuffer(g) {
-    const SR = ctx.sampleRate, len = Math.floor(SR * g.dur), buf = ctx.createBuffer(1, len, SR), ch = buf.getChannelData(0);
-    for (const [r, a, d] of g.partials) { const fr = g.f * r; for (let i = 0; i < len; i++) ch[i] += a * Math.sin(2 * Math.PI * fr * i / SR) * Math.exp(-d * i / SR); }
-    let p = 0; for (let i = 0; i < len; i++) p = Math.max(p, Math.abs(ch[i]));
-    if (p > 0) for (let i = 0; i < len; i++) ch[i] /= p * 1.1;
-    return buf;
-  }
-  function quantize(b, st) {
-    if (!b.flags.scale) return st;
-    const sc = SCALES[b.scale], oct = Math.floor(st / 12) * 12, rem = ((st % 12) + 12) % 12;
-    let best = sc[0], bd = 99;
-    for (const n of sc) { const d = Math.min(Math.abs(rem - n), 12 - Math.abs(rem - n)); if (d < bd) { bd = d; best = n; } }
-    return oct + best;
-  }
-  function grain(b, fifth) {
-    const P = b.params, gs = P.gs / 1000, dur = b.buf.duration;
-    const pp = b.flags.sweep ? b.sweepPos : P.pp / 100;
-    const jit = (Math.random() * 2 - 1) * (P.pj / 100) * dur * 0.5;
-    const start = Math.max(0, Math.min(pp * dur + jit, dur - Math.max(gs, 0.01)));
-    const src = ctx.createBufferSource(); src.buffer = b.buf;
-    let raw = (Math.random() * 2 - 1) * P.ps; if (fifth) raw += 7;
-    const st = quantize(b, Math.round(raw));
-    src.playbackRate.value = Math.pow(2, st / 12);
-    const env = ctx.createGain(), now = ctx.currentTime, lvl = fifth ? 0.35 : 0.55;
-    env.gain.setValueAtTime(0, now);
-    env.gain.linearRampToValueAtTime(lvl, now + gs * .15);
-    env.gain.setValueAtTime(lvl, now + gs - gs * .35);
-    env.gain.exponentialRampToValueAtTime(0.001, now + gs);
-    const pan = ctx.createStereoPanner();
-    pan.pan.value = b.flags.pan ? Math.sin(b.panPhase) * (fifth ? 0.6 : 0.92) : (Math.random() * 2 - 1) * 0.88;
-    src.connect(env); env.connect(pan); pan.connect(master);
-    src.start(now, start, gs + 0.02);
-    b.level = Math.min(1, b.level + 0.35 + Math.random() * 0.4);
-    if (G.ongrain) G.ongrain({ pos: start / dur, pitch: st, pan: pan.pan.value, size: gs, fifth });
-  }
-  function loop(ts) {
-    const b = cur; if (!b) { raf = null; return; }
-    raf = requestAnimationFrame(loop);
-    const dt = Math.min(0.1, (ts - b.lastTs) / 1000 || 1 / 60); b.lastTs = ts;
-    b.lfoPhase += dt * b.lfoRate * Math.PI * 2;
-    b.panPhase += dt * 0.42;
-    if (b.flags.sweep) { b.sweepPhase += dt * 0.125; b.sweepPos = 0.5 + 0.45 * Math.sin(b.sweepPhase); }
-    const lfo = b.flags.lfo ? Math.sin(b.lfoPhase) * 0.5 + 0.5 : 1;
-    if (Math.random() < b.params.dn * dt * lfo) { grain(b, false); if (b.flags.fifth && Math.random() < 0.5) grain(b, true); }
-    b.level *= 0.9;
-    if (G.onlevel) G.onlevel(curI, b.level);
-  }
-  G.stop = function () {
-    if (!cur) return;
-    const i = curI; cur = null; curI = null;
-    if (G.onlevel) G.onlevel(i, 0);
-    if (G.onchange) G.onchange(null);
-  };
-  G.toggle = async function (i) {
-    if (curI === i) return G.stop();
-    init();
-    if (ctx.state === "suspended") await ctx.resume();
-    G.stop();
-    const b = BOTTLES[i];
-    b.buf = b.buf || glassBuffer(b.glass);
-    wet.gain.value = b.params.rv / 100; dry.gain.value = 1 - b.params.rv / 100; master.gain.value = b.params.vol / 100;
-    Object.assign(b, { lfoRate: 1 / (b.params.lfo / 10), lfoPhase: 0, panPhase: 0, sweepPhase: 0, sweepPos: 0.5, level: 0, lastTs: performance.now() });
-    cur = b; curI = i;
-    if (G.onchange) G.onchange(i);
-    if (!raf) raf = requestAnimationFrame(loop);
-  };
-  document.addEventListener("visibilitychange", () => { if (document.hidden) G.stop(); });
-  return G;
-})();
-</script>
-<script>
-(function () {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SCALES = { pentatonic: [0,3,5,7,10], minor: [0,2,3,5,7,8,10], major: [0,2,4,5,7,9,11], chromatic: [0,1,2,3,4,5,6,7,8,9,10,11], fifths: [0,7,2,9,4] };
+  const SCALE_NAMES = { pentatonic: "Pentatonic", minor: "Minor", major: "Major", chromatic: "Chromatic", fifths: "Fifths" };
 
-  // images come out of the fog as they arrive
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2, rootMargin: "0px 0px -5% 0px" });
-  document.querySelectorAll(".fz").forEach(el => io.observe(el));
+  (function () {
+    const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>';
+    const BOTTLE = '<svg class="bottle" viewBox="0 0 22 40" aria-hidden="true"><path d="M8 1h6v8c0 2 6 5 6 11v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V20c0-6 6-9 6-11z"/><path d="M5 24h12"/></svg>';
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ctx, master, dry, wet, current = null, raf = null;
 
-  // nav: mark the section in view
-  const links = [...document.querySelectorAll("nav ul a")];
-  const map = { paper: "paper", synth: "synth", memory: "paper", fog: "paper", other: "other", tools: "tools", about: "about" };
-  const nio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const id = map[e.target.id];
-    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
-  }), { rootMargin: "-45% 0px -50% 0px" });
-  document.querySelectorAll("#paper,#synth,#memory,#fog,#other,#tools,#about").forEach(s => nio.observe(s));
-
-  // bottles
-  const ul = document.getElementById("bottles"), state = document.getElementById("state"), listen = document.getElementById("listen"), haze = document.getElementById("haze"), inst = document.getElementById("instrument"), items = [];
-  Grain.BOTTLES.forEach((b, i) => {
-    const li = document.createElement("li");
-    li.innerHTML = '<button type="button" aria-pressed="false"><span class="w"></span><span class="d"><b></b></span></button>';
-    li.querySelector(".w").textContent = b.name;
-    li.querySelector(".d b").textContent = Grain.SCALE_NAMES[b.scale];
-    li.querySelector(".d").append(b.desc);
-    const btn = li.querySelector("button");
-    btn.setAttribute("aria-label", "Play " + b.name + ": " + b.desc);
-    btn.onclick = () => Grain.toggle(i);
-    ul.appendChild(li); items.push(li);
-  });
-  listen.onclick = () => Grain.toggle(3);
-  Grain.onchange = i => {
-    items.forEach((li, j) => {
-      const on = j === i, b = li.querySelector("button");
-      li.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
-      b.setAttribute("aria-label", (on ? "Stop " : "Play ") + Grain.BOTTLES[j].name + ": " + Grain.BOTTLES[j].desc);
-    });
-    listen.setAttribute("aria-pressed", i === 3);
-    listen.querySelector("span").textContent = i === 3 ? "Stop the sound" : "Listen to a glass bottle";
-    inst.classList.toggle("live", i != null);
-    state.textContent = i == null ? "Stopped." : "Playing " + Grain.BOTTLES[i].name + ". Press it again to stop.";
-    if (i == null) haze.style.opacity = "";
-  };
-  Grain.onlevel = (i, l) => {
-    const li = items[i];
-    if (li) li.querySelector(".w").style.textShadow = l > 0 && !still ? "0 0 " + (8 + l * 28).toFixed(0) + "px rgba(217,164,65," + (0.2 + l * .5).toFixed(2) + ")" : "none";
-    if (!still) haze.style.opacity = l > 0 ? (0.5 + l * 0.25).toFixed(3) : "";
-  };
-
-  // grain field: each grain is a speck of light on the synth screenshot, placed where it was cut from the recording
-  const cv = document.getElementById("grains"), cx = cv.getContext("2d"), specks = [];
-  let dpr = 1, W = 0, H = 0, loopOn = false;
-  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  new ResizeObserver(size).observe(cv);
-  Grain.ongrain = g => {
-    if (still) return;
-    specks.push({ x: W * (0.08 + 0.84 * g.pos), y: H * (0.5 - g.pitch / 40) + (Math.random() - .5) * H * .25, r: 2 + Math.min(18, g.size * 90), life: 1, vx: g.pan * 0.25, vy: -0.15 - Math.random() * 0.2, red: g.fifth });
-    if (specks.length > 220) specks.shift();
-    if (!loopOn) { loopOn = true; requestAnimationFrame(draw); }
-  };
-  function draw() {
-    cx.clearRect(0, 0, W, H);
-    cx.globalCompositeOperation = "lighter";
-    for (let k = specks.length - 1; k >= 0; k--) {
-      const s = specks[k];
-      s.life -= 0.012; s.x += s.vx; s.y += s.vy;
-      if (s.life <= 0) { specks.splice(k, 1); continue; }
-      const gr = cx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3);
-      const c = s.red ? "224,65,47" : "217,164,65";
-      gr.addColorStop(0, "rgba(" + c + "," + (0.55 * s.life).toFixed(3) + ")");
-      gr.addColorStop(1, "rgba(" + c + ",0)");
-      cx.fillStyle = gr; cx.beginPath(); cx.arc(s.x, s.y, s.r * 3, 0, Math.PI * 2); cx.fill();
+    function init() {
+      if (ctx) return;
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      const irLen = ctx.sampleRate * 2.5, ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < irLen; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 1.8); }
+      const rev = ctx.createConvolver(); rev.buffer = ir;
+      dry = ctx.createGain(); wet = ctx.createGain();
+      master.connect(dry); master.connect(rev); rev.connect(wet);
+      dry.connect(ctx.destination); wet.connect(ctx.destination);
     }
-    cx.globalCompositeOperation = "source-over";
-    if (specks.length) requestAnimationFrame(draw); else loopOn = false;
-  }
+    function glassBuffer(g) {
+      const SR = ctx.sampleRate, len = Math.floor(SR * g.dur), buf = ctx.createBuffer(1, len, SR), ch = buf.getChannelData(0);
+      for (const [ratio, amp, decay] of g.partials) { const fr = g.f * ratio; for (let i = 0; i < len; i++) ch[i] += amp * Math.sin(2 * Math.PI * fr * i / SR) * Math.exp(-decay * i / SR); }
+      let peak = 0; for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(ch[i]));
+      if (peak > 0) for (let i = 0; i < len; i++) ch[i] /= peak * 1.1;
+      return buf;
+    }
+    function quantize(b, st) {
+      if (!b.flags.scale) return st;
+      const sc = SCALES[b.scale], oct = Math.floor(st / 12) * 12, rem = ((st % 12) + 12) % 12;
+      let best = sc[0], bestDist = Math.abs(rem - sc[0]);
+      for (const n of sc) { const d = Math.min(Math.abs(rem - n), 12 - Math.abs(rem - n)); if (d < bestDist) { bestDist = d; best = n; } }
+      return oct + best;
+    }
+    function grain(b, fifth) {
+      const P = b.params, gs = P.gs / 1000, dur = b.buf.duration;
+      const pp = b.flags.sweep ? b.sweepPos : P.pp / 100;
+      const jit = (Math.random() * 2 - 1) * (P.pj / 100) * dur * 0.5;
+      const start = Math.max(0, Math.min(pp * dur + jit, dur - Math.max(gs, 0.01)));
+      const src = ctx.createBufferSource(); src.buffer = b.buf;
+      let raw = (Math.random() * 2 - 1) * P.ps; if (fifth) raw += 7;
+      src.playbackRate.value = Math.pow(2, quantize(b, Math.round(raw)) / 12);
+      const env = ctx.createGain(), now = ctx.currentTime, lvl = fifth ? 0.35 : 0.55;
+      env.gain.setValueAtTime(0, now);
+      env.gain.linearRampToValueAtTime(lvl, now + gs * .15);
+      env.gain.setValueAtTime(lvl, now + gs - gs * .35);
+      env.gain.exponentialRampToValueAtTime(0.001, now + gs);
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = b.flags.pan ? Math.sin(b.panPhase) * (fifth ? 0.6 : 0.92) : (Math.random() * 2 - 1) * 0.88;
+      src.connect(env); env.connect(pan); pan.connect(master);
+      src.start(now, start, gs + 0.02);
+      if (!still) b.level = Math.min(1, b.level + 0.35 + Math.random() * 0.4);
+    }
+    function loop(ts) {
+      const b = current; if (!b) { raf = null; return; }
+      raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.1, (ts - b.lastTs) / 1000 || 1 / 60); b.lastTs = ts;
+      b.lfoPhase += dt * b.lfoRate * Math.PI * 2;
+      b.panPhase += dt * 0.42;
+      if (b.flags.sweep) { b.sweepPhase += dt * 0.125; b.sweepPos = 0.5 + 0.45 * Math.sin(b.sweepPhase); }
+      const lfo = b.flags.lfo ? Math.sin(b.lfoPhase) * 0.5 + 0.5 : 1;
+      if (Math.random() < b.params.dn * dt * lfo) { grain(b, false); if (b.flags.fifth && Math.random() < 0.5) grain(b, true); }
+      if (!still) { b.level *= 0.9; b.bar.style.transform = "scaleX(" + b.level.toFixed(3) + ")"; }
+    }
+    function stop() {
+      const b = current; if (!b) return;
+      current = null;
+      b.li.classList.remove("on");
+      b.btn.innerHTML = PLAY; b.btn.setAttribute("aria-label", "Play " + b.name); b.btn.setAttribute("aria-pressed", "false");
+      b.bar.style.transform = "scaleX(0)";
+    }
+    async function start(b) {
+      init();
+      if (ctx.state === "suspended") await ctx.resume();
+      stop();
+      b.buf = b.buf || glassBuffer(b.glass);
+      wet.gain.value = b.params.rv / 100; dry.gain.value = 1 - b.params.rv / 100; master.gain.value = b.params.vol / 100;
+      Object.assign(b, { lfoRate: 1 / (b.params.lfo / 10), lfoPhase: 0, panPhase: 0, sweepPhase: 0, sweepPos: 0.5, level: 0, lastTs: performance.now() });
+      current = b;
+      b.li.classList.add("on");
+      b.btn.innerHTML = STOP; b.btn.setAttribute("aria-label", "Stop " + b.name); b.btn.setAttribute("aria-pressed", "true");
+      if (still) b.bar.style.transform = "scaleX(1)";
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
 
-  // lightbox
-  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p");
-  document.querySelectorAll(".zoom").forEach(z => {
-    const img = z.querySelector("img");
-    z.setAttribute("aria-label", "Enlarge: " + img.alt);
-    z.addEventListener("click", () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.textContent = img.alt; lb.showModal(); });
-  });
-  document.getElementById("lb-close").onclick = () => lb.close();
-  lb.addEventListener("click", e => { if (e.target === lb || e.target === lbImg) lb.close(); });
-})();
+    const list = document.getElementById("sound-list");
+    for (const b of BOTTLES) {
+      const li = document.createElement("li");
+      li.className = "snd";
+      li.style.setProperty("--tint", "var(" + b.tint + ")");
+      li.innerHTML = '<button class="play" type="button" aria-pressed="false"></button><div><h3></h3><p></p></div><time></time><div class="bar" aria-hidden="true"><i></i></div>';
+      const btn = li.querySelector(".play");
+      btn.innerHTML = PLAY; btn.setAttribute("aria-label", "Play " + b.name);
+      const h3 = li.querySelector("h3"); h3.textContent = b.name; h3.insertAdjacentHTML("afterbegin", BOTTLE);
+      li.querySelector("p").textContent = b.desc;
+      li.querySelector("time").textContent = SCALE_NAMES[b.scale];
+      Object.assign(b, { li, btn, bar: li.querySelector(".bar i") });
+      btn.addEventListener("click", () => (current === b ? stop() : start(b)));
+      list.appendChild(li);
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+  })();
 </script>
+<script src="../assets/static-glitch.js" defer></script>
+<script src="../assets/channel.js"></script>
 </body>
 </html>
