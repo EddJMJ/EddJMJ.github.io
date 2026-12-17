@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="../assets/dark-room.css">
 <style>
 /* Hallmark, page: /portfolio/, imports ../assets/dark-room.css (stamp, tokens and critique live there) */
+:root{--bottle-body:#3F7D64;--bottle-neck:#4F86A6;--bottle-edge:#A8641F;--bottle-drift:#7A6AA8}
 .label{font-size:14px;color:var(--ink-2)}
 .nav-name span{margin-left:var(--s3);color:var(--ink-2)}
 .hero{padding:var(--s8) 0 var(--s9)}
@@ -39,6 +40,29 @@
 .idx .y{text-align:right;font-variant-numeric:tabular-nums}
 .work{padding:var(--s9) 0}
 .work-head{margin-bottom:var(--s7)}
+h2 .n,.idx .n{font-family:var(--text);font-weight:400;color:var(--ink-2);font-size:.5em;margin-right:.7em;vertical-align:.3em;font-variant-numeric:tabular-nums}
+.idx .n{font-size:.75em;vertical-align:0}
+.idx.more .t{color:var(--ink-2)}
+/* synth sounds */
+.snds{list-style:none;border-top:1px solid var(--rule)}
+.snd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--s2) var(--s5);align-items:center;padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
+.play{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--bg-2);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background-color .2s}
+.play:hover{border-color:var(--light)}
+.play:active{transform:scale(.96)}
+.play:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.play[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.play svg{width:18px;height:18px}
+.snd .bottle{width:22px;height:40px;color:var(--tint)}
+.snd .bottle path:first-child{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:1.5}
+.snd .bottle path:last-child{stroke:currentColor;stroke-opacity:.5}
+.snd h3{display:flex;align-items:center;gap:var(--s3)}
+.snd.on .play{border-color:var(--light);background:var(--bg-3)}
+.bar i{transition:transform .12s linear}
+.snd h3{font-family:var(--text);font-size:19px;font-weight:500;line-height:1.3}
+.snd p{color:var(--ink-2);font-size:15px}
+.snd time{color:var(--ink-2);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{grid-column:2 / -1;height:3px;background:var(--rule);overflow:clip}
+.bar i{display:block;height:100%;background:var(--light);transform-origin:left;transform:scaleX(0)}
 .work-head h2{font-size:clamp(32px,4vw,52px)}
 .plate{margin-bottom:var(--s5)}
 .plate img{width:100%}
@@ -112,6 +136,8 @@ footer .wrap{align-items:center}
 @media(max-width:900px){
   .app{grid-template-columns:40px minmax(0,1fr);gap:var(--s3) var(--s4);align-items:start}
   .glyph{width:40px;height:40px}
+  .snd{grid-template-columns:44px minmax(0,1fr) auto}
+  .play{width:44px;height:44px}
   .app .act{grid-column:2;justify-self:start}
   .shots{grid-column:1 / -1}
   .shots img{height:112px}
@@ -132,8 +158,8 @@ footer .wrap{align-items:center}
     <a href="../" data-channel class="nav-name" aria-label="Jaemin Jung, home">Jaemin Jung<span>Craft media artist</span></a>
     <div class="nav-links">
       <a href="#work">Work</a>
-      <a href="#synth">Synth</a>
-      <a href="#paper">Paper</a>
+      <a href="#sounds">Sounds</a>
+      <a href="#other">Other work</a>
       <a href="#tools">Tools</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -148,18 +174,18 @@ footer .wrap{align-items:center}
       <h1>Jaemin Jung</h1>
       <p class="lead">Records that hold half-remembered words, roads lost in fog, a world built at 1:12.</p>
       <div class="facts">
-        <span class="label">Selected works, 2023 to 2024</span>
+        <span class="label">Selected works, 2023 to 2026</span>
         <span class="label">Installation, photography, digital painting and object design</span>
         <span class="label">BFA Craft Media Arts, AUArts 2026</span>
         <span class="label">Toronto</span>
       </div>
     </div>
     <figure>
-      <img src="img/hope-over-fear.jpg" width="1200" height="675" alt="Hope Over Fear: a garden of flowers above a deep blue void where a lone eye floats">
+      <img src="../papers/matter-of-noise-cover.jpg" width="1000" height="838" alt="The Matter of Noise: a cassette player on a white plinth in a dark room, lit by a single spotlight">
       <figcaption class="tomb">
         <span class="who">Jaemin Jung</span>
-        <span><span class="ttl">Hope Over Fear</span>, 2024</span>
-        <span class="med">Digital painting, Procreate</span>
+        <span><span class="ttl">The Matter of Noise</span>, 2026</span>
+        <span class="med">Installation and graduating paper</span>
       </figcaption>
     </figure>
   </div>
@@ -168,18 +194,58 @@ footer .wrap{align-items:center}
 <section class="index" id="work">
   <div class="wrap">
     <h2>Works</h2>
-    <a href="#p01" class="idx"><span class="t"><span lang="ko">기억</span>, Memory</span><span class="label m">Installation</span><span class="label y">2024</span></a>
-    <a href="#p02" class="idx"><span class="t">Fog Series</span><span class="label m">Photography</span><span class="label y">2023</span></a>
-    <a href="#p03" class="idx"><span class="t">Hope Over Fear</span><span class="label m">Digital painting</span><span class="label y">2024</span></a>
-    <a href="#p04" class="idx"><span class="t">TTX, The Snake Tarot</span><span class="label m">Object design</span><span class="label y">2023</span></a>
-    <a href="#p05" class="idx"><span class="t">Constructed Realities</span><span class="label m">Photography</span><span class="label y">2023</span></a>
-    </div>
+    <a href="#paper" class="idx"><span class="t"><span class="n">1</span>The Matter of Noise</span><span class="label m">Graduating paper</span><span class="label y">2026</span></a>
+    <a href="#synth" class="idx"><span class="t"><span class="n">2</span>Glass Bottle Granular Synth</span><span class="label m">Web instrument</span><span class="label y"></span></a>
+    <a href="#p01" class="idx"><span class="t"><span class="n">3</span><span lang="ko">기억</span>, Memory</span><span class="label m">Installation</span><span class="label y">2024</span></a>
+    <a href="#p02" class="idx"><span class="t"><span class="n">4</span>Fog Series</span><span class="label m">Photography</span><span class="label y">2023</span></a>
+    <a href="#other" class="idx more"><span class="t">Other work</span><span class="label m">Hope Over Fear, TTX, Constructed Realities</span><span class="label y"></span></a>
+  </div>
 </section>
 
-<!-- 01 MEMORY -->
-<section class="work toned" id="p01" style="--from:var(--bg);--tone:var(--tone-memory)">
+<!-- 1 THE MATTER OF NOISE -->
+  <section class="band toned paper" style="--from:var(--bg);--tone:var(--tone-paper)" id="paper" aria-labelledby="paper-h"><div class="wrap two">
+    <figure><img src="img/memory-pedestal-1.jpg" alt="A turntable on a pedestal under a projector in a dark gallery." width="675" height="900" loading="lazy"></figure>
+    <div>
+      <p class="small">Graduating paper, March 2026</p>
+      <h2 id="paper-h"><span class="n">1</span>The Matter of Noise</h2>
+      <p class="lede">Constructing immersive experience through analog and digital noise in contemporary art.</p>
+      <blockquote>Noise is usually treated as something unwanted. In sound art, it appears exactly when systems fail, distort or exceed their purpose, and it carries something a clean signal cannot.</blockquote>
+      <p class="cite small">Alberta University of the Arts, MADT 451: Advanced Practice in Media Arts, 15 pages</p>
+      <div class="acts">
+        <a class="btn" href="../papers/The-Matter-of-Noise-Jaemin-Jung.pdf" target="_blank" rel="noopener">Read the paper</a>
+        <a class="link" href="../papers/The-Matter-of-Noise-Jaemin-Jung.pdf" download>Download PDF</a>
+      </div>
+    </div>
+  </div></section>
+
+<!-- 2 GLASS BOTTLE GRANULAR SYNTH -->
+  <section class="band toned synth" id="synth" style="--from:var(--tone-paper);--tone:var(--tone-synth)" aria-labelledby="synth-h"><div class="wrap">
+    <div class="two">
+      <div>
+        <h2 id="synth-h"><span class="n">2</span>Glass Bottle Granular Synth</h2>
+        <p class="lede"><span lang="ko" class="ko">유리병 소리를 녹음해 그레인 구름으로 연주하는 신스</span>Record a glass bottle, then play it back as a cloud of tiny, tuned grains.</p>
+      </div>
+      <div class="side">
+        <p class="small">Web app, runs in your browser. Allow the microphone when asked, or play the built-in examples.</p>
+        <div class="acts"><a class="btn" href="../glass-synth/">Open synth</a></div>
+      </div>
+    </div>
+    <a class="shot" href="../glass-synth/"><img src="../shots/synth-edge-scrape.jpg" alt="The synth playing the Edge scrape example: grains scattered over the recording's waveform, with the feature switches and scale buttons beside it" width="1280" height="860" loading="lazy"></a>
+  </div></section>
+
+<!-- SOUNDS FROM THE SYNTH: the four example bottles, played live by a copy of the synth's grain engine (script below) -->
+  <section class="band toned sounds" id="sounds" style="--from:var(--tone-synth);--tone:var(--tone-synth)" aria-labelledby="sounds-h"><div class="wrap two">
+    <div>
+      <h2 id="sounds-h">Sounds from the synth</h2>
+      <p class="lede">The synth's four example bottles. Each one plays live in your browser, as a cloud of tiny tuned grains, the same way the synth plays it.</p>
+    </div>
+    <div><ul class="snds" id="sound-list"></ul></div>
+  </div></section>
+
+<!-- 3 MEMORY -->
+<section class="work toned" id="p01" style="--from:var(--tone-synth);--tone:var(--tone-memory)">
   <div class="wrap">
-    <div class="work-head"><h2><span lang="ko">기억</span>, Memory</h2></div>
+    <div class="work-head"><h2><span class="n">3</span><span lang="ko">기억</span>, Memory</h2></div>
     <div class="plate tall"><img src="img/memory-sleeves.jpg" width="1000" height="666" loading="lazy" decoding="async" alt="Four black record sleeves arranged in a square, each cut open to show a coloured label and hand-lettered Korean and English text"></div>
     <div class="grid g2 r34">
       <img src="img/memory-single.jpg" width="533" height="800" loading="lazy" decoding="async" alt="Single record sleeve with Korean text on a grey wall">
@@ -216,10 +282,10 @@ footer .wrap{align-items:center}
   </div>
 </section>
 
-<!-- 02 FOG -->
+<!-- 4 FOG -->
 <section class="work toned" id="p02" style="--from:var(--tone-memory);--tone:var(--tone-fog)">
   <div class="wrap">
-    <div class="work-head"><h2>Fog Series</h2></div>
+    <div class="work-head"><h2><span class="n">4</span>Fog Series</h2></div>
     <div class="grid g3 r23">
       <img src="img/fog-1.jpg" width="533" height="800" loading="lazy" decoding="async" alt="Streetlamps blooming through fog over a dark highway">
       <img src="img/fog-2.jpg" width="533" height="800" loading="lazy" decoding="async" alt="Amber fog with headlights and a red tail light">
@@ -239,103 +305,16 @@ footer .wrap{align-items:center}
   </div>
 </section>
 
-<!-- 03 HOPE OVER FEAR -->
-<section class="work toned" id="p03" style="--from:var(--tone-fog);--tone:var(--tone-hope)">
-  <div class="wrap">
-    <div class="work-head"><h2>Hope Over Fear</h2></div>
-    <div class="plate tall"><img src="img/hope-over-fear.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Hope Over Fear, full painting with handwritten words 'hope over fear' and 'deepest fear'"></div>
-    <div class="notes">
-      <div class="tomb" style="margin-top:0;border-top:none;padding-top:0">
-        <span class="who">Jaemin Jung</span>
-        <span><span class="ttl">Hope Over Fear</span>, 2024</span>
-        <span class="med">Digital painting, Procreate</span>
-      </div>
-      <div class="body">
-        <p>A painting split between two worlds: a vivid garden above, a deep blue void below. A lone eye floats submerged, watching upward. The text names both states at once, hope over fear and the deepest fear. Neither resolves the other.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 TAROT -->
-<section class="work toned" id="p04" style="--from:var(--tone-hope);--tone:var(--tone-tarot)">
-  <div class="wrap">
-    <div class="work-head"><h2>TTX, The Snake Tarot</h2></div>
-    <div class="grid g2">
-      <img src="img/snake-tarot-mockup.jpg" width="1000" height="698" loading="lazy" decoding="async" alt="Front, back and box mock-ups of The Snake tarot card, a white serpent coiled among flowers on black" style="aspect-ratio:4/3">
-      <img src="img/snake-tarot-box.jpg" width="873" height="661" loading="lazy" decoding="async" alt="Black box with the snake design, lid lifted" style="aspect-ratio:4/3">
-    </div>
-    <div class="notes">
-      <div class="tomb" style="margin-top:0;border-top:none;padding-top:0">
-        <span class="who">Jaemin Jung</span>
-        <span><span class="ttl">TTX, The Snake Tarot</span>, 2023</span>
-        <span class="med">Object design, black foil print, matte rigid board</span>
-      </div>
-      <div class="body">
-        <p>A custom tarot card and collector box. The design draws on traditional tarot symbolism: the serpent as transformation, coiled knowledge, cyclical time.</p>
-        <p>Black foil on matte board. The card is printed in a hand-inked palette of navy, teal and warm brown.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 CONSTRUCTED -->
-<section class="work toned" id="p05" style="--from:var(--tone-tarot);--tone:var(--tone-constructed)">
-  <div class="wrap">
-    <div class="work-head"><h2>Constructed Realities</h2></div>
-    <div class="plate tall"><img src="img/constructed-set.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="A DSLR on artificial grass faces a toy dog in front of a backlit screen showing a garden path, green screen at right"></div>
-    <div class="grid g2">
-      <img src="img/constructed-dog.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Close view of the toy dog standing before the backlit garden screen" style="aspect-ratio:3/4">
-      <div class="panel">
-        <h3>Through the lens</h3>
-        <p>Photographed through binoculars, the circular vignette frames the mountain as a found object. Distance collapsed into intimacy.</p>
-      </div>
-    </div>
-    <div class="notes">
-      <div class="tomb" style="margin-top:0;border-top:none;padding-top:0">
-        <span class="who">Jaemin Jung</span>
-        <span><span class="ttl">Constructed Realities</span>, 2023</span>
-        <span class="med">Photography, miniature set, DSLR</span>
-        <span class="med">Scale 1:12</span>
-      </div>
-      <div class="body">
-        <p>Toy figurines staged against backlit screens, photographed at macro distances. The images blur the line between scaled model and real landscape. The green screen becomes a world; the figurine becomes a subject.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SYNTH, PAPER, TOOLS (moved from the old home page) -->
-  <section class="band toned synth" id="synth" style="--from:var(--tone-constructed);--tone:var(--tone-synth)" aria-labelledby="synth-h"><div class="wrap">
-    <div class="two">
-      <div>
-        <h2 id="synth-h">Glass Bottle Granular Synth</h2>
-        <p class="lede"><span lang="ko" class="ko">유리병 소리를 녹음해 그레인 구름으로 연주하는 신스</span>Record a glass bottle, then play it back as a cloud of tiny, tuned grains.</p>
-      </div>
-      <div class="side">
-        <p class="small">Web app, runs in your browser. Allow the microphone when asked, or play the built-in examples.</p>
-        <div class="acts"><a class="btn" href="../glass-synth/">Open synth</a></div>
-      </div>
-    </div>
-    <a class="shot" href="../glass-synth/"><img src="../shots/synth-edge-scrape.jpg" alt="The synth playing the Edge scrape example: grains scattered over the recording's waveform, with the feature switches and scale buttons beside it" width="1280" height="860" loading="lazy"></a>
-  </div></section>
-
-  <section class="band toned paper" style="--from:var(--tone-synth);--tone:var(--tone-paper)" id="paper" aria-labelledby="paper-h"><div class="wrap two">
-    <figure><img src="img/memory-pedestal-1.jpg" alt="A turntable on a pedestal under a projector in a dark gallery." width="675" height="900" loading="lazy"></figure>
+<!-- OTHER WORK: same list as the small tools, rendered by the script below -->
+  <section class="band toned" id="other" style="--from:var(--tone-fog);--tone:var(--tone-hope)" aria-labelledby="other-h"><div class="wrap two">
     <div>
-      <p class="small">Graduating paper, March 2026</p>
-      <h2 id="paper-h">The Matter of Noise</h2>
-      <p class="lede">Constructing immersive experience through analog and digital noise in contemporary art.</p>
-      <blockquote>Noise is usually treated as something unwanted. In sound art, it appears exactly when systems fail, distort or exceed their purpose, and it carries something a clean signal cannot.</blockquote>
-      <p class="cite small">Alberta University of the Arts, MADT 451: Advanced Practice in Media Arts, 15 pages</p>
-      <div class="acts">
-        <a class="btn" href="../papers/The-Matter-of-Noise-Jaemin-Jung.pdf" target="_blank" rel="noopener">Read the paper</a>
-        <a class="link" href="../papers/The-Matter-of-Noise-Jaemin-Jung.pdf" download>Download PDF</a>
-      </div>
+      <h2 id="other-h">Other work</h2>
+      <p class="lede">Painting, object design and staged photography, 2023 to 2024.</p>
     </div>
+    <div><ul class="apps" id="others"></ul></div>
   </div></section>
 
-  <section class="band toned" id="tools" style="--from:var(--tone-paper);--tone:var(--tone-apps)" aria-labelledby="web-h"><div class="wrap two">
+  <section class="band toned" id="tools" style="--from:var(--tone-hope);--tone:var(--tone-apps)" aria-labelledby="web-h"><div class="wrap two">
     <div>
       <h2 id="web-h">Small tools</h2>
       <p class="lede">More tools, made for my own desk and my own noise.</p>
@@ -412,8 +391,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   const id=e.target.dataset.nav||e.target.id;
   links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
 }),{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('#work,.work,.quote,#synth,#paper,#tools,#about,#contact').forEach(el=>{
-  if(el.matches('.work,.quote'))el.dataset.nav='work';
+document.querySelectorAll('#work,.work,.quote,#paper,#synth,#sounds,#other,#tools,#about,#contact').forEach(el=>{
+  if(el.matches('.work,.quote,#paper,#synth'))el.dataset.nav='work';
   io.observe(el);
 });
 </script>
@@ -423,6 +402,9 @@ document.querySelectorAll('#work,.work,.quote,#synth,#paper,#tools,#about,#conta
     bottle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v5c0 1.5 4 3 4 7v6.5A1.5 1.5 0 0 1 16.5 22h-9A1.5 1.5 0 0 1 6 20.5V14c0-4 4-5.5 4-7z"/><circle cx="10" cy="15" r=".9" fill="currentColor"/><circle cx="14" cy="13" r="1.3" fill="currentColor"/><circle cx="13" cy="18" r=".7" fill="currentColor"/></svg>',
     raid:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8.5l1.5 1.5L12 7.5M8 14.5l1.5 1.5 2.5-2.5M14.5 9h2M14.5 15h2"/></svg>',
     notes:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M8 15c1.5-3 2.5 1 4-1.5s2.5 1 4-1"/><path d="M8 8h5"/></svg>',
+    paint:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg>',
+    card:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="1.5"/><path d="M10 8c2-1.5 4 0 2 2s0 3.5 2 2"/><path d="M9 17h6"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
     clock:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8"/><circle cx="12" cy="11" r="4"/><path d="M12 9v2l1.5 1"/></svg>'
   };
 
@@ -465,6 +447,40 @@ document.querySelectorAll('#work,.work,.quote,#synth,#paper,#tools,#about,#conta
     }
   ];
 
+  // ── Other work: the pieces that used to have their own sections ──
+  APPS.push(
+    {
+      group: "others", icon: "paint",
+      name: "Hope Over Fear", ko: "",
+      desc: "A garden above, a deep blue void below, and a lone eye floating between. The text names both states at once: hope over fear, and the deepest fear.",
+      meta: ["2024", "Digital painting, Procreate"],
+      shots: [["img/hope-over-fear.jpg", "Hope Over Fear, full painting with handwritten words 'hope over fear' and 'deepest fear'"]],
+      url: "img/hope-over-fear.jpg", label: "View"
+    },
+    {
+      group: "others", icon: "card",
+      name: "TTX, The Snake Tarot", ko: "",
+      desc: "A custom tarot card and collector box. The serpent as transformation, coiled knowledge and cyclical time, in black foil on matte board.",
+      meta: ["2023", "Object design"],
+      shots: [
+        ["img/snake-tarot-mockup.jpg", "Front, back and box mock-ups of The Snake tarot card, a white serpent coiled among flowers on black"],
+        ["img/snake-tarot-box.jpg", "Black box with the snake design, lid lifted"]
+      ],
+      url: "img/snake-tarot-mockup.jpg", label: "View"
+    },
+    {
+      group: "others", icon: "camera",
+      name: "Constructed Realities", ko: "",
+      desc: "Toy figurines staged against backlit screens at 1:12 and photographed up close. The green screen becomes a world; the figurine becomes a subject.",
+      meta: ["2023", "Photography, miniature set"],
+      shots: [
+        ["img/constructed-set.jpg", "A DSLR on artificial grass faces a toy dog in front of a backlit screen showing a garden path"],
+        ["img/constructed-dog.jpg", "Close view of the toy dog standing before the backlit garden screen"]
+      ],
+      url: "img/constructed-set.jpg", label: "View"
+    }
+  );
+
   for (const a of APPS) {
     const li = document.createElement("li");
     li.className = "app";
@@ -474,14 +490,15 @@ document.querySelectorAll('#work,.work,.quote,#synth,#paper,#tools,#about,#conta
       <a class="act btn"></a>`;
     li.querySelector(".glyph").innerHTML = ICONS[a.icon];
     li.querySelector("h3").textContent = a.name;
-    li.querySelector(".ko").textContent = a.ko; li.querySelector(".ko").lang = "ko";
+    if (a.ko) { li.querySelector(".ko").textContent = a.ko; li.querySelector(".ko").lang = "ko"; } else li.querySelector(".ko").remove();
     li.querySelector(".en").textContent = a.desc;
     const meta = li.querySelector(".meta");
     for (const m of a.meta) { const s = document.createElement("span"); s.textContent = m; meta.appendChild(s); }
     const btn = li.querySelector(".act");
     if (a.url) {
       btn.href = a.url; btn.textContent = a.label;
-      if (a.group === "win") btn.classList.add("ghost");
+      if (a.group === "win" || a.group === "others") btn.classList.add("ghost");
+      if (a.group === "others") { btn.target = "_blank"; btn.rel = "noopener"; }
       btn.setAttribute("aria-label", a.label + " " + a.name);
     } else { btn.textContent = "Coming soon"; btn.setAttribute("aria-disabled", "true"); }
     if (a.shots) {
@@ -499,6 +516,131 @@ document.querySelectorAll('#work,.work,.quote,#synth,#paper,#tools,#about,#conta
     document.getElementById(a.group).appendChild(li);
   }
 
+</script>
+<script>
+  // ── Sounds from the synth: the example bottles from glass-synth/index.html, played live. ──
+  // The data and the grain engine are copied from the synth, so each bottle sounds as it does there.
+  const BOTTLES = [
+    { name: "Body tap", desc: "Wide resonance, warm low tone", tint: "--bottle-body", scale: "pentatonic",
+      params: { gs: 120, dn: 6, ps: 2, pj: 15, pp: 40, lfo: 8, rv: 50, vol: 85 },
+      flags: { scale: true, lfo: true, pan: true, fifth: true, sweep: true },
+      glass: { f: 480, partials: [[1,.9,3],[2.76,.35,6],[5.4,.18,12],[8.1,.08,18]], dur: 1.8 } },
+    { name: "Neck ping", desc: "Sharp attack, crisp high tone", tint: "--bottle-neck", scale: "minor",
+      params: { gs: 30, dn: 16, ps: 8, pj: 38, pp: 25, lfo: 14, rv: 30, vol: 85 },
+      flags: { scale: true, lfo: true, pan: true, fifth: false, sweep: false },
+      glass: { f: 1240, partials: [[1,.95,8],[2.1,.3,14],[3.7,.12,22],[6.2,.05,30]], dur: 1.2 } },
+    { name: "Edge scrape", desc: "Noisy texture, dense cloud", tint: "--bottle-edge", scale: "chromatic",
+      params: { gs: 22, dn: 22, ps: 12, pj: 55, pp: 50, lfo: 18, rv: 20, vol: 78 },
+      flags: { scale: false, lfo: true, pan: true, fifth: false, sweep: true },
+      glass: { f: 820, partials: [[1,.6,5],[1.41,.5,7],[2.3,.4,9],[3.1,.35,12],[4.7,.25,16],[7.2,.15,22]], dur: 2.0 } },
+    { name: "Drift cloud", desc: "Slow ambient, deep reverb", tint: "--bottle-drift", scale: "fifths",
+      params: { gs: 220, dn: 4, ps: 18, pj: 65, pp: 55, lfo: 4, rv: 72, vol: 72 },
+      flags: { scale: true, lfo: true, pan: true, fifth: true, sweep: true },
+      glass: { f: 620, partials: [[1,.85,2],[1.86,.4,4],[3.4,.2,7],[5.8,.1,11]], dur: 2.2 } }
+  ];
+  const SCALES = { pentatonic: [0,3,5,7,10], minor: [0,2,3,5,7,8,10], major: [0,2,4,5,7,9,11], chromatic: [0,1,2,3,4,5,6,7,8,9,10,11], fifths: [0,7,2,9,4] };
+  const SCALE_NAMES = { pentatonic: "Pentatonic", minor: "Minor", major: "Major", chromatic: "Chromatic", fifths: "Fifths" };
+
+  (function () {
+    const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>';
+    const BOTTLE = '<svg class="bottle" viewBox="0 0 22 40" aria-hidden="true"><path d="M8 1h6v8c0 2 6 5 6 11v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V20c0-6 6-9 6-11z"/><path d="M5 24h12"/></svg>';
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ctx, master, dry, wet, current = null, raf = null;
+
+    function init() {
+      if (ctx) return;
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      const irLen = ctx.sampleRate * 2.5, ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < irLen; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 1.8); }
+      const rev = ctx.createConvolver(); rev.buffer = ir;
+      dry = ctx.createGain(); wet = ctx.createGain();
+      master.connect(dry); master.connect(rev); rev.connect(wet);
+      dry.connect(ctx.destination); wet.connect(ctx.destination);
+    }
+    function glassBuffer(g) {
+      const SR = ctx.sampleRate, len = Math.floor(SR * g.dur), buf = ctx.createBuffer(1, len, SR), ch = buf.getChannelData(0);
+      for (const [ratio, amp, decay] of g.partials) { const fr = g.f * ratio; for (let i = 0; i < len; i++) ch[i] += amp * Math.sin(2 * Math.PI * fr * i / SR) * Math.exp(-decay * i / SR); }
+      let peak = 0; for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(ch[i]));
+      if (peak > 0) for (let i = 0; i < len; i++) ch[i] /= peak * 1.1;
+      return buf;
+    }
+    function quantize(b, st) {
+      if (!b.flags.scale) return st;
+      const sc = SCALES[b.scale], oct = Math.floor(st / 12) * 12, rem = ((st % 12) + 12) % 12;
+      let best = sc[0], bestDist = Math.abs(rem - sc[0]);
+      for (const n of sc) { const d = Math.min(Math.abs(rem - n), 12 - Math.abs(rem - n)); if (d < bestDist) { bestDist = d; best = n; } }
+      return oct + best;
+    }
+    function grain(b, fifth) {
+      const P = b.params, gs = P.gs / 1000, dur = b.buf.duration;
+      const pp = b.flags.sweep ? b.sweepPos : P.pp / 100;
+      const jit = (Math.random() * 2 - 1) * (P.pj / 100) * dur * 0.5;
+      const start = Math.max(0, Math.min(pp * dur + jit, dur - Math.max(gs, 0.01)));
+      const src = ctx.createBufferSource(); src.buffer = b.buf;
+      let raw = (Math.random() * 2 - 1) * P.ps; if (fifth) raw += 7;
+      src.playbackRate.value = Math.pow(2, quantize(b, Math.round(raw)) / 12);
+      const env = ctx.createGain(), now = ctx.currentTime, lvl = fifth ? 0.35 : 0.55;
+      env.gain.setValueAtTime(0, now);
+      env.gain.linearRampToValueAtTime(lvl, now + gs * .15);
+      env.gain.setValueAtTime(lvl, now + gs - gs * .35);
+      env.gain.exponentialRampToValueAtTime(0.001, now + gs);
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = b.flags.pan ? Math.sin(b.panPhase) * (fifth ? 0.6 : 0.92) : (Math.random() * 2 - 1) * 0.88;
+      src.connect(env); env.connect(pan); pan.connect(master);
+      src.start(now, start, gs + 0.02);
+      if (!still) b.level = Math.min(1, b.level + 0.35 + Math.random() * 0.4);
+    }
+    function loop(ts) {
+      const b = current; if (!b) { raf = null; return; }
+      raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.1, (ts - b.lastTs) / 1000 || 1 / 60); b.lastTs = ts;
+      b.lfoPhase += dt * b.lfoRate * Math.PI * 2;
+      b.panPhase += dt * 0.42;
+      if (b.flags.sweep) { b.sweepPhase += dt * 0.125; b.sweepPos = 0.5 + 0.45 * Math.sin(b.sweepPhase); }
+      const lfo = b.flags.lfo ? Math.sin(b.lfoPhase) * 0.5 + 0.5 : 1;
+      if (Math.random() < b.params.dn * dt * lfo) { grain(b, false); if (b.flags.fifth && Math.random() < 0.5) grain(b, true); }
+      if (!still) { b.level *= 0.9; b.bar.style.transform = "scaleX(" + b.level.toFixed(3) + ")"; }
+    }
+    function stop() {
+      const b = current; if (!b) return;
+      current = null;
+      b.li.classList.remove("on");
+      b.btn.innerHTML = PLAY; b.btn.setAttribute("aria-label", "Play " + b.name); b.btn.setAttribute("aria-pressed", "false");
+      b.bar.style.transform = "scaleX(0)";
+    }
+    async function start(b) {
+      init();
+      if (ctx.state === "suspended") await ctx.resume();
+      stop();
+      b.buf = b.buf || glassBuffer(b.glass);
+      wet.gain.value = b.params.rv / 100; dry.gain.value = 1 - b.params.rv / 100; master.gain.value = b.params.vol / 100;
+      Object.assign(b, { lfoRate: 1 / (b.params.lfo / 10), lfoPhase: 0, panPhase: 0, sweepPhase: 0, sweepPos: 0.5, level: 0, lastTs: performance.now() });
+      current = b;
+      b.li.classList.add("on");
+      b.btn.innerHTML = STOP; b.btn.setAttribute("aria-label", "Stop " + b.name); b.btn.setAttribute("aria-pressed", "true");
+      if (still) b.bar.style.transform = "scaleX(1)";
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+
+    const list = document.getElementById("sound-list");
+    for (const b of BOTTLES) {
+      const li = document.createElement("li");
+      li.className = "snd";
+      li.style.setProperty("--tint", "var(" + b.tint + ")");
+      li.innerHTML = '<button class="play" type="button" aria-pressed="false"></button><div><h3></h3><p></p></div><time></time><div class="bar" aria-hidden="true"><i></i></div>';
+      const btn = li.querySelector(".play");
+      btn.innerHTML = PLAY; btn.setAttribute("aria-label", "Play " + b.name);
+      const h3 = li.querySelector("h3"); h3.textContent = b.name; h3.insertAdjacentHTML("afterbegin", BOTTLE);
+      li.querySelector("p").textContent = b.desc;
+      li.querySelector("time").textContent = SCALE_NAMES[b.scale];
+      Object.assign(b, { li, btn, bar: li.querySelector(".bar i") });
+      btn.addEventListener("click", () => (current === b ? stop() : start(b)));
+      list.appendChild(li);
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+  })();
 </script>
 <script src="../assets/static-glitch.js" defer></script>
 <script src="../assets/channel.js"></script>
