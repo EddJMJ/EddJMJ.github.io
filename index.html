@@ -21,9 +21,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="papers/matter-of-noise-cover.jpg" fetchpriority="high">
+<link rel="prefetch" href="resume/">
 <link rel="prefetch" href="portfolio/">
 <link rel="stylesheet" href="assets/dark-room.css">
 <style>
+/* Hallmark · added #resume choice above Portfolio · /resume/ is the second page after the landing */
 /* Hallmark · page: / (landing) · imports assets/dark-room.css (stamp, tokens and critique live there) · hero: a screen of static, one choice; hovering it clears the static to the installation photo */
 /* Hallmark · dropped the long home page (#folio-h, #paper-h, #web-h, #win, the home link to papers/The-Matter-of-Noise-Jaemin-Jung.pdf) · at the user's request the landing holds one choice and the work, synth, paper and tools moved to /portfolio/ */
 /* Hallmark · dropped #folio-h, papers/The-Matter-of-Noise-Jaemin-Jung.pdf · both now live on /portfolio/ (the works index and the paper section) */
@@ -42,7 +44,8 @@
 .center{align-self:center;padding-block:var(--s7)}
 .center h1{font-size:clamp(42px,6vw,84px);max-width:15ch}
 .center .sub{margin-top:var(--s5);max-width:34ch;color:var(--ink-2);font-size:19px}
-.choice{display:inline-flex;align-items:baseline;gap:var(--s5);margin-top:var(--s7);padding:var(--s4) 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:border-color .2s}
+.choices{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4);margin-top:var(--s7)}
+.choice{display:inline-flex;align-items:baseline;gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:border-color .2s}
 .choice b{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,72px);line-height:1}
 .choice span{color:var(--ink-2);font-size:15px}
 .choice:hover,.choice:focus-visible{border-color:var(--light)}
@@ -73,7 +76,10 @@
   <div class="wrap center">
     <h1>Art made from the noise machines make</h1>
     <p class="sub">Installations, photographs and small tools built from hiss, static and failure.</p>
-    <a class="choice" href="portfolio/" data-channel><b>Portfolio</b><span>Works, synth, paper and tools</span></a>
+    <div class="choices">
+      <a class="choice" href="resume/" data-channel><b>Resume</b><span>Experience, education and skills</span></a>
+      <a class="choice" href="portfolio/" data-channel><b>Portfolio</b><span>Works, synth, paper and tools</span></a>
+    </div>
   </div>
 
   <footer class="wrap bottom" style="background:none;padding-top:0">

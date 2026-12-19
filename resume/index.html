@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#03070A">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaemin Jung: resume, graphic design, exhibition production and media arts</title>
+<meta name="description" content="Resume of Jaemin Jung: art handler on 12 exhibitions, producer of 5 exhibitions, media arts teaching assistant. BFA Craft Media Arts, Alberta University of the Arts, 2026.">
+<link rel="canonical" href="https://eddjmj.github.io/resume/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://eddjmj.github.io/resume/">
+<meta property="og:title" content="Jaemin Jung: resume">
+<meta property="og:description" content="Graphic designer, exhibition production and media arts technician.">
+<meta property="og:image" content="https://eddjmj.github.io/papers/matter-of-noise-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="prefetch" href="../portfolio/">
+<link rel="stylesheet" href="../assets/dark-room.css">
+<style>
+/* Hallmark, page: /resume/, imports ../assets/dark-room.css (stamp, tokens and critique live there) · the second page after the landing */
+/* Hallmark · mood pass: the resume sits in the same dark room as the work · hero is a screen of static that settles under a spotlight onto the name · sections are channels (CH 01…) on the section tones · jobs set as gallery wall labels · numbers from the resume lit like the spotlight */
+.label{font-size:14px;color:var(--ink-2)}
+.nav-name span{margin-left:var(--s3);color:var(--ink-2)}
+
+/* hero: static settles, a spotlight falls on the name */
+.hero{position:relative;overflow:clip;padding:var(--s10) 0 var(--s9);isolation:isolate}
+.hero .tv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.5;z-index:-3;transition:opacity 2.4s ease-out}
+.hero.settled .tv{opacity:.12}
+.hero .lines{position:absolute;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,color-mix(in srgb,var(--bg) 60%,transparent) 2px 4px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(ellipse 46% 70% at 24% 42%,color-mix(in srgb,var(--light) 13%,transparent),transparent 70%),
+  linear-gradient(90deg,color-mix(in srgb,var(--bg) 82%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 55%,transparent 100%),
+  linear-gradient(transparent 60%,var(--bg))}
+.signal{display:inline-flex;align-items:center;gap:var(--s3);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.signal i{width:8px;height:8px;border-radius:50%;background:var(--light);box-shadow:0 0 12px var(--light);animation:blink 2.4s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{margin-top:var(--s5);font-size:clamp(56px,8vw,120px);text-shadow:0 0 40px color-mix(in srgb,var(--light) 18%,transparent)}
+.hero .role{margin-top:var(--s4);font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);max-width:40ch}
+.contact{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s6);list-style:none;font-size:15px}
+.contact a{text-underline-offset:5px;text-decoration-thickness:1px}
+.contact a:hover{color:var(--light)}
+
+/* the numbers, lit */
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule)}
+.counts div{padding:var(--s6) var(--s5) var(--s6) 0}
+.counts div+div{padding-left:var(--s5);border-left:1px solid var(--rule)}
+.counts b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(44px,5vw,72px);line-height:1;color:var(--light);text-shadow:0 0 28px color-mix(in srgb,var(--light) 30%,transparent)}
+.counts span{display:block;margin-top:var(--s3);font-size:14px;color:var(--ink-2);max-width:18ch}
+
+/* channels */
+.chan{padding:clamp(var(--s8),9vw,var(--s9)) 0}
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s5) var(--s8)}
+.sec h2{font-size:clamp(30px,3.2vw,44px)}
+.sec h2 .ch{display:block;margin-bottom:var(--s3);font-family:var(--text);font-weight:400;font-size:13px;letter-spacing:.18em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.sec p,.sec li{max-width:66ch}
+.sec .big{font-size:clamp(19px,1.7vw,22px);line-height:1.55}
+
+/* jobs as wall labels */
+.job{padding:var(--s5) 0 var(--s5) var(--s5);border-left:1px solid var(--rule);transition:border-color .3s}
+.job:hover{border-left-color:var(--light)}
+.job+.job{margin-top:var(--s7)}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s1) var(--s5)}
+.job h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.2vw,28px);line-height:1.25}
+.job .org{margin-top:var(--s1);color:var(--ink-2);font-style:italic}
+.job .when{font-size:14px;letter-spacing:.06em;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.job ul{margin-top:var(--s4);padding-left:1.1em}
+.job li+li{margin-top:var(--s2)}
+.job li::marker{content:"— ";color:var(--ink-2)}
+.job .skills{margin-top:var(--s4);padding-top:var(--s3);border-top:1px dashed var(--rule);font-size:14px;color:var(--ink-2)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none}
+.tags li{padding:var(--s1) var(--s3);border:1px solid var(--rule);border-radius:2px;font-size:15px;transition:border-color .2s,color .2s}
+.tags li:hover{border-color:var(--light);color:var(--light)}
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s5);list-style:none}
+.langs li{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.2}
+.langs span{display:block;margin-top:var(--s1);font-family:var(--text);font-weight:400;font-size:14px;color:var(--ink-2)}
+
+.next{padding:var(--s9) 0}
+.choice{display:inline-flex;align-items:baseline;gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:border-color .2s}
+.choice b{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,72px);line-height:1}
+.choice span{color:var(--ink-2);font-size:15px}
+.choice:hover,.choice:focus-visible{border-color:var(--light)}
+.choice:hover b,.choice:focus-visible b{color:var(--light)}
+@media (max-width:760px){
+  .nav-links{gap:var(--s4)}
+  .nav-name span{display:none}
+  .hero{padding:var(--s9) 0 var(--s8)}
+  .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counts div:nth-child(3){padding-left:0;border-left:0}
+  .counts div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .sec{grid-template-columns:1fr}
+  .choice{flex-direction:column;gap:var(--s2)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .tv{transition:none}
+  .signal i{animation:none}
+}
+@media print{
+  .nav,.next,footer,.acts,.hero .tv,.hero .lines,.signal,.counts{display:none}
+  .hero::before{display:none}
+  body,.toned{background:#fff!important;color:#000}
+  .hero{padding:0 0 24px}.hero h1{text-shadow:none}
+  .chan{padding:16px 0}
+  .sec h2 .ch,.label,.job .org,.job .when,.job .skills,.hero .role,.langs span{color:#444}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav solid" aria-label="Main">
+  <div class="wrap">
+    <a href="../" data-channel class="nav-name" aria-label="Jaemin Jung, home">Jaemin Jung<span>Resume</span></a>
+    <div class="nav-links">
+      <a href="../portfolio/" data-channel>Portfolio</a>
+      <a href="../" data-channel>Home</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="hero" id="hero">
+    <canvas class="tv" id="static" aria-hidden="true"></canvas>
+    <div class="lines" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="signal"><i aria-hidden="true"></i>Now showing · Resume</span>
+      <h1>Jaemin Jung</h1>
+      <p class="role">Graphic Designer · Exhibition Production · Media Arts Technician</p>
+      <ul class="contact">
+        <li><a href="mailto:jung99850@gmail.com">jung99850@gmail.com</a></li>
+        <li><a href="tel:+17809743276">+1 780-974-3276</a></li>
+        <li>Edmonton, Toronto, Canada</li>
+        <li><a href="../portfolio/" data-channel>Portfolio</a></li>
+      </ul>
+      <div class="acts">
+        <a class="btn ghost" href="Jaemin-Jung-Resume.pdf" download>Download PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="counts" aria-label="At a glance">
+      <div><b>12</b><span>exhibitions installed as art handler</span></div>
+      <div><b>5</b><span>exhibitions curated and produced</span></div>
+      <div><b>30</b><span>students per media arts course supported</span></div>
+      <div><b>4</b><span>languages spoken</span></div>
+    </div>
+  </div>
+
+  <section class="chan toned" style="--from:var(--bg);--tone:var(--tone-paper)" aria-labelledby="profile-h"><div class="wrap sec">
+      <h2 id="profile-h"><span class="ch">CH 01</span>Profile</h2>
+      <p class="big">Art handler with 12 exhibitions of hands-on experience installing, transporting and deinstalling artworks, following curators' hang plans and working with gallery managers, curators and artists. Also produced 5 exhibitions across Calgary and Edmonton and supported AV equipment in studio courses. BFA in Craft Media Arts (Alberta University of the Arts, 2026).</p>
+  </div></section>
+
+  <section class="chan toned" style="--from:var(--tone-paper);--tone:var(--tone-work)" aria-labelledby="exp-h"><div class="wrap sec">
+      <h2 id="exp-h"><span class="ch">CH 02</span>Experience</h2>
+      <div>
+        <article class="job">
+          <div class="job-head">
+            <h3>Student Assistant and Teaching Assistant, Media Arts</h3>
+            <span class="when">Sep 2024 – Apr 2026</span>
+          </div>
+          <p class="org">Alberta University of the Arts (AUArts)</p>
+          <ul>
+            <li>Managed equipment and coordinated classrooms for MADT and ACAD courses averaging 30 students.</li>
+            <li>Supported studio courses in projection mapping, stereo sound and Sony FX6, FX9 and BURANO cinema cameras.</li>
+          </ul>
+          <p class="skills">Skills · Adobe Creative Suite, TouchDesigner, Ableton Live, Projection mapping, Cinema cameras</p>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Art Handler</h3>
+            <span class="when">Sep 2024 – Jan 2026</span>
+          </div>
+          <p class="org">AUArts Open Workshop and Freelance</p>
+          <ul>
+            <li>Installed, transported and deinstalled artworks for 12 exhibitions and events.</li>
+            <li>Followed curators' hang plans, met install deadlines and prepared works for presentation while working with gallery managers, curators, artists and collectives.</li>
+            <li>Secured sign-off from artists and other stakeholders on installed works.</li>
+          </ul>
+          <p class="skills">Skills · Art handling, Installation, Artwork transport</p>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Independent Exhibition Producer and Designer</h3>
+            <span class="when">2024 – 2026</span>
+          </div>
+          <p class="org">Independent</p>
+          <ul>
+            <li>Curated and produced 5 exhibitions with 10+ artists, managing timelines, artist approvals and print vendors.</li>
+            <li>Handled visitor welcomes, artwork sales and external promotion for each show.</li>
+            <li>Designed the visual identity, posters, signage and social graphics for each exhibition.</li>
+          </ul>
+          <p class="skills">Skills · Instagram, YouTube, Exhibition promotion</p>
+        </article>
+      </div>
+  </div></section>
+
+  <section class="chan toned" style="--from:var(--tone-work);--tone:var(--tone-synth)" aria-labelledby="edu-h"><div class="wrap sec">
+      <h2 id="edu-h"><span class="ch">CH 03</span>Education</h2>
+      <article class="job">
+        <div class="job-head">
+          <h3>BFA, Craft Media Arts</h3>
+          <span class="when">Apr 2026</span>
+        </div>
+        <p class="org">Alberta University of the Arts</p>
+        <p class="skills">Coursework: sound installation, studio practice, new media arts.</p>
+      </article>
+  </div></section>
+
+  <section class="chan toned" style="--from:var(--tone-synth);--tone:var(--tone-hope)" aria-labelledby="skills-h"><div class="wrap sec">
+      <h2 id="skills-h"><span class="ch">CH 04</span>Skills</h2>
+      <ul class="tags">
+        <li>Art handling</li><li>Installation</li><li>Artwork transport</li><li>Exhibition layout</li><li>Front-of-house</li><li>Exhibition promotion</li><li>AV installation</li><li>Projection mapping</li><li>Sound design</li><li>3D printing</li><li>CNC</li><li>Laser cutting</li><li>Graphic design</li><li>Adobe Creative Suite</li>
+      </ul>
+  </div></section>
+
+  <section class="chan toned" style="--from:var(--tone-hope);--tone:var(--tone-apps)" aria-labelledby="lang-h"><div class="wrap sec">
+      <h2 id="lang-h"><span class="ch">CH 05</span>Languages</h2>
+      <ul class="langs">
+        <li>Korean<span>Native</span></li>
+        <li>English<span>Native</span></li>
+        <li>Japanese<span>Intermediate (B1)</span></li>
+        <li>French<span>Intermediate (B1)</span></li>
+      </ul>
+  </div></section>
+
+  <section class="next toned" style="--from:var(--tone-apps);--tone:var(--bg)">
+    <div class="wrap">
+      <a class="choice" href="../portfolio/" data-channel><b>Portfolio</b><span>Works, synth, paper and tools</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="label">© 2026 Jaemin Jung</span>
+    <span class="label">Edmonton, Toronto</span>
+  </div>
+</footer>
+
+<script>
+  // hero: a screen of static that settles once, then hums quietly under the spotlight
+  (function () {
+    const hero = document.getElementById("hero"), cv = document.getElementById("static");
+    const ctx = cv.getContext("2d"), CELL = 3;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w, h, img, last = 0;
+    function size() { w = Math.ceil(cv.offsetWidth / CELL); h = Math.ceil(cv.offsetHeight / CELL); cv.width = w; cv.height = h; img = ctx.createImageData(w, h); }
+    function paint() {
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) { const v = Math.random() < 0.5 ? 60 : 231; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = Math.random() < 0.6 ? 255 : 0; }
+      if (Math.random() < 0.06) { const y0 = Math.floor(Math.random() * h), bh = 2 + Math.floor(Math.random() * 6); for (let y = y0; y < Math.min(h, y0 + bh); y++) for (let x = 0; x < w; x++) { const k = (y * w + x) * 4; d[k] = d[k + 1] = d[k + 2] = 231; d[k + 3] = 255; } }
+      ctx.putImageData(img, 0, 0);
+    }
+    size(); paint();
+    if (reduce) { hero.classList.add("settled"); return; }
+    setTimeout(() => hero.classList.add("settled"), 300);
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+    (function frame(t) { if (visible && !document.hidden && t - last > 70) { paint(); last = t; } requestAnimationFrame(frame); })(0);
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); paint(); }, 150); });
+  })();
+</script>
+<script src="../assets/channel.js"></script>
+<script src="../assets/static-glitch.js" defer></script>
+</body>
+</html>
